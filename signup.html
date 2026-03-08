@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - FESTIVO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary: #f97316;
+            --accent: #ec4899;
+            --light: #f9fafb;
+            --dark: #1f2937;
+            --card: #ffffff;
+            --muted-text: #6b7280;
+        }
+
+        body.dark {
+            --primary: #7c3aed;
+            --primary-dark: #6d28d9;
+            --secondary: #fb923c;
+            --accent: #f472b6;
+            --light: #0b1220;
+            --dark: #e6eef8;
+            --card: #0f1724;
+            --muted-text: #9aa4b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 240ms ease, color 240ms ease;
+        }
+
+        header {
+            background: linear-gradient(120deg, var(--primary), var(--accent));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .theme-toggle {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.18);
+            color: white;
+            padding: 0.5rem 0.6rem;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: background-color 180ms, border-color 180ms;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.18);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .signup-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .signup-card {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            transition: background-color 240ms ease;
+        }
+
+        .signup-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .signup-header h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .signup-header p {
+            color: var(--muted-text);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+            background: var(--card);
+            color: var(--dark);
+        }
+
+        body.dark .form-group input {
+            border-color: #374151;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .success-message {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--dark);
+        }
+
+        .footer-text a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-glass-cheers"></i>
+                <span>FESTIVO</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#events-app">Events</a></li>
+                    <li><a href="index.html#vendor-section">Vendors</a></li>
+                    <li><a href="index.html#footer">Contact</a></li>
+                </ul>
+            </nav>
+            <div style="display:flex;align-items:center;gap:1rem">
+                <div id="user-profile-indicator" style="display:none;position:relative">
+                    <div id="user-profile-btn" style="display:flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);padding:0.4rem 0.8rem;border-radius:999px;cursor:pointer;transition:background-color 180ms">
+                        <div id="user-avatar" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:0.9rem"></div>
+                        <span id="user-name-display" style="font-weight:500;font-size:0.9rem"></span>
+                        <i class="fas fa-chevron-down" style="font-size:0.7rem"></i>
+                    </div>
+                    <div id="user-profile-menu" style="position:absolute;top:calc(100% + 0.5rem);right:0;background:white;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.15);min-width:200px;display:none;z-index:1000;padding:0.5rem 0">
+                        <div style="padding:0.75rem 1rem;border-bottom:1px solid #e5e7eb">
+                            <div style="font-weight:600;color:#1f2937" id="user-menu-name"></div>
+                            <div style="font-size:0.85rem;color:#6b7280;margin-top:0.25rem" id="user-menu-email"></div>
+                        </div>
+                        <button id="user-logout-btn" style="width:100%;padding:0.75rem 1rem;text-align:left;background:none;border:none;color:#1f2937;cursor:pointer;transition:background-color 0.2s;display:flex;align-items:center;gap:0.5rem">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Sign Out</span>
+                        </button>
+                    </div>
+                </div>
+                <button id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Toggle dark mode">
+                    <i id="theme-icon" class="fas fa-moon"></i>
+                    <span id="theme-label">Dark</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="signup-container">
+        <div class="signup-card">
+            <div class="signup-header">
+                <h1>Create Account</h1>
+                <p>Join EventEase today and start planning</p>
+            </div>
+            
+            <div class="success-message" id="successMessage">Account created successfully! Redirecting...</div>
+            
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    <div class="error-message" id="nameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    <div class="error-message" id="emailError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter a strong password">
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm your password">
+                    <div class="error-message" id="confirmPasswordError"></div>
+                </div>
+                
+                <button type="submit" class="btn">Create Account</button>
+            </form>
+            
+            <p class="footer-text">
+                Already have an account? <a href="signin.html">Sign In</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="/js/theme.js"></script>
+    <script type="module">
+        import { api } from './js/api.js';
+        
+        // User profile indicator
+        function initUserProfile() {
+            const userProfileIndicator = document.getElementById('user-profile-indicator');
+            const userProfileBtn = document.getElementById('user-profile-btn');
+            const userProfileMenu = document.getElementById('user-profile-menu');
+            const userLogoutBtn = document.getElementById('user-logout-btn');
+            const user = api.getCurrentUser();
+            
+            if (user) {
+                userProfileIndicator.style.display = 'block';
+                const userName = user.name || user.email?.split('@')[0] || 'User';
+                const userInitials = userName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                
+                document.getElementById('user-avatar').textContent = userInitials;
+                document.getElementById('user-name-display').textContent = userName;
+                document.getElementById('user-menu-name').textContent = userName;
+                document.getElementById('user-menu-email').textContent = user.email || '';
+                
+                userProfileBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isVisible = userProfileMenu.style.display === 'block';
+                    userProfileMenu.style.display = isVisible ? 'none' : 'block';
+                });
+                
+                document.addEventListener('click', (e) => {
+                    if (!userProfileIndicator.contains(e.target)) {
+                        userProfileMenu.style.display = 'none';
+                    }
+                });
+                
+                userLogoutBtn.addEventListener('click', () => {
+                    api.logout();
+                    window.location.reload();
+                });
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            initUserProfile();
+        });
+
+        const form = document.getElementById('signup-form');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Reset error messages
+            document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            let hasError = false;
+
+            if (password.length < 6) {
+                document.getElementById('passwordError').textContent = 'Password must be at least 6 characters';
+                document.getElementById('passwordError').style.display = 'block';
+                hasError = true;
+            }
+
+            if (password !== confirmPassword) {
+                document.getElementById('confirmPasswordError').textContent = 'Passwords do not match';
+                document.getElementById('confirmPasswordError').style.display = 'block';
+                hasError = true;
+            }
+
+            if (hasError) return;
+
+            try {
+                const result = await api.register(email, password, name);
+                if (result.userId) {
+                    successMessage.style.display = 'block';
+                    setTimeout(() => {
+                        window.location.href = 'signin.html';
+                    }, 2000);
+                } else {
+                    document.getElementById('emailError').textContent = result.message || 'Registration failed';
+                    document.getElementById('emailError').style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+            }
+        });
+    </script>
+</body>
+</html>

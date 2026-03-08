@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Details - EventEase</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary: #f97316;
+            --accent: #ec4899;
+            --light: #f9fafb;
+            --dark: #1f2937;
+            --success: #10b981;
+            --card: #ffffff;
+            --muted-text: #6b7280;
+            --warning: #f59e0b;
+        }
+
+        body.dark {
+            --primary: #7c3aed;
+            --primary-dark: #6d28d9;
+            --secondary: #fb923c;
+            --accent: #f472b6;
+            --light: #0b1220;
+            --dark: #e6eef8;
+            --card: #0f1724;
+            --muted-text: #9aa4b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            transition: background-color 240ms ease, color 240ms ease;
+        }
+
+        header {
+            background: linear-gradient(120deg, var(--primary), var(--accent));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .theme-toggle {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.18);
+            color: white;
+            padding: 0.5rem 0.6rem;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: background-color 180ms, border-color 180ms;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.18);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .vendor-hero {
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .vendor-hero img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .vendor-info {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            transition: background-color 240ms ease;
+        }
+
+        .vendor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .vendor-title h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .vendor-rating {
+            color: var(--warning);
+            font-size: 1.1rem;
+        }
+
+        .vendor-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .detail-section h2 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .services-list {
+            list-style: none;
+        }
+
+        .services-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        body.dark .services-list li {
+            border-bottom-color: #374151;
+        }
+
+        .services-list li:last-child {
+            border-bottom: none;
+        }
+
+        .price-card {
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #e5e7eb;
+            transition: background-color 240ms ease;
+        }
+
+        body.dark .price-card {
+            border-color: #374151;
+        }
+
+        .price-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .availability {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f0fdf4;
+            border-radius: 8px;
+            color: var(--success);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-glass-cheers"></i>
+                <span>FESTIVO</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#events-app">Events</a></li>
+                    <li><a href="index.html#vendor-section">Vendors</a></li>
+                    <li><a href="index.html#footer">Contact</a></li>
+                </ul>
+            </nav>
+            <div style="display:flex;align-items:center;gap:1rem">
+                <div id="user-profile-indicator" style="display:none;position:relative">
+                    <div id="user-profile-btn" style="display:flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);padding:0.4rem 0.8rem;border-radius:999px;cursor:pointer;transition:background-color 180ms">
+                        <div id="user-avatar" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:0.9rem"></div>
+                        <span id="user-name-display" style="font-weight:500;font-size:0.9rem"></span>
+                        <i class="fas fa-chevron-down" style="font-size:0.7rem"></i>
+                    </div>
+                    <div id="user-profile-menu" style="position:absolute;top:calc(100% + 0.5rem);right:0;background:var(--card);border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.15);min-width:200px;display:none;z-index:1000;padding:0.5rem 0">
+                        <div style="padding:0.75rem 1rem;border-bottom:1px solid #e5e7eb">
+                            <div style="font-weight:600;color:var(--dark)" id="user-menu-name"></div>
+                            <div style="font-size:0.85rem;color:var(--muted-text);margin-top:0.25rem" id="user-menu-email"></div>
+                        </div>
+                        <button id="user-logout-btn" style="width:100%;padding:0.75rem 1rem;text-align:left;background:none;border:none;color:var(--dark);cursor:pointer;transition:background-color 0.2s;display:flex;align-items:center;gap:0.5rem">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Sign Out</span>
+                        </button>
+                    </div>
+                </div>
+                <button id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Toggle dark mode">
+                    <i id="theme-icon" class="fas fa-moon"></i>
+                    <span id="theme-label">Dark</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="vendor-hero">
+            <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Vendor Cover">
+        </div>
+
+        <div class="vendor-info">
+            <div class="vendor-header">
+                <div class="vendor-title">
+                    <h1>Elegant Decor</h1>
+                    <div class="vendor-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>4.5 (120 reviews)</span>
+                    </div>
+                </div>
+                <button class="btn" id="book-now-btn">Book Now</button>
+            </div>
+
+            <div class="vendor-details">
+                <div class="detail-section">
+                    <h2>About Us</h2>
+                    <p>We specialize in creating stunning event decorations that leave lasting impressions. With over 10 years of experience, our team brings creativity and professionalism to every event.</p>
+                    
+                    <h2 style="margin-top:1.5rem">Services</h2>
+                    <ul class="services-list">
+                        <li>Complete venue decoration</li>
+                        <li>Floral arrangements</li>
+                        <li>Lighting setup</li>
+                        <li>Theme-based decorations</li>
+                        <li>Table settings</li>
+                        <li>Backdrop design</li>
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Packages</h2>
+                    <div class="price-card">
+                        <h3>Basic Package</h3>
+                        <p>Perfect for small gatherings</p>
+                        <div class="price">$1,200</div>
+                        <ul style="margin: 1rem 0; list-style: none;">
+                            <li>✓ Basic venue decoration</li>
+                            <li>✓ Simple floral arrangements</li>
+                            <li>✓ Standard lighting</li>
+                        </ul>
+                        <button class="btn">Select Package</button>
+                    </div>
+
+                    <div class="price-card">
+                        <h3>Premium Package</h3>
+                        <p>Ideal for weddings and large events</p>
+                        <div class="price">$2,500</div>
+                        <ul style="margin: 1rem 0; list-style: none;">
+                            <li>✓ Complete venue decoration</li>
+                            <li>✓ Premium floral arrangements</li>
+                            <li>✓ Advanced lighting setup</li>
+                            <li>✓ Custom backdrop</li>
+                        </ul>
+                        <button class="btn">Select Package</button>
+                    </div>
+
+                    <div class="availability">
+                        <i class="fas fa-check-circle"></i>
+                        Available for your event date
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/theme.js"></script>
+    <script type="module">
+        import { api } from '/js/api.js';
+        
+        // User profile indicator
+        function initUserProfile() {
+            const userProfileIndicator = document.getElementById('user-profile-indicator');
+            const userProfileBtn = document.getElementById('user-profile-btn');
+            const userProfileMenu = document.getElementById('user-profile-menu');
+            const userLogoutBtn = document.getElementById('user-logout-btn');
+            const user = api.getCurrentUser();
+            
+            if (user) {
+                userProfileIndicator.style.display = 'block';
+                const userName = user.name || user.email?.split('@')[0] || 'User';
+                const userInitials = userName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                
+                document.getElementById('user-avatar').textContent = userInitials;
+                document.getElementById('user-name-display').textContent = userName;
+                document.getElementById('user-menu-name').textContent = userName;
+                document.getElementById('user-menu-email').textContent = user.email || '';
+                
+                userProfileBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isVisible = userProfileMenu.style.display === 'block';
+                    userProfileMenu.style.display = isVisible ? 'none' : 'block';
+                });
+                
+                document.addEventListener('click', (e) => {
+                    if (!userProfileIndicator.contains(e.target)) {
+                        userProfileMenu.style.display = 'none';
+                    }
+                });
+                
+                userLogoutBtn.addEventListener('click', () => {
+                    api.logout();
+                    window.location.reload();
+                });
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            initUserProfile();
+        });
+
+        // Get vendor ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const vendorId = urlParams.get('id') || '1';
+
+        // Store current vendor
+        let currentVendor = null;
+        
+        // Load vendor data from API
+        async function loadVendor() {
+            try {
+                const vendor = await api.getVendor(vendorId);
+                currentVendor = vendor;
+                renderVendor(vendor);
+            } catch (error) {
+                console.error('Error loading vendor:', error);
+                document.querySelector('.vendor-info').innerHTML = '<p style="color: #ef4444;">Could not load vendor details. Please try again.</p>';
+            }
+        }
+
+        function renderVendor(vendor) {
+            // Update header image
+            const heroImg = document.querySelector('.vendor-hero img');
+            if (heroImg) {
+                heroImg.src = vendor.image || 'https://images.unsplash.com/photo-1560493676-04071c5f467b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80';
+                heroImg.alt = vendor.name;
+            }
+
+            // Update vendor info
+            const titleEl = document.querySelector('.vendor-title h1');
+            if (titleEl) titleEl.textContent = vendor.name;
+
+            // Render stars based on rating
+            const rating = vendor.rating || 0;
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            let starsHTML = '';
+            for (let i = 0; i < fullStars; i++) {
+                starsHTML += '<i class="fas fa-star"></i>';
+            }
+            if (hasHalfStar) {
+                starsHTML += '<i class="fas fa-star-half-alt"></i>';
+            }
+            for (let i = fullStars + (hasHalfStar ? 1 : 0); i < 5; i++) {
+                starsHTML += '<i class="far fa-star"></i>';
+            }
+
+            const ratingEl = document.querySelector('.vendor-rating');
+            if (ratingEl) {
+                ratingEl.innerHTML = `${starsHTML} <span>${rating} (${vendor.reviews || 0} reviews)</span>`;
+            }
+
+            // Update about section
+            const aboutEl = document.querySelector('.detail-section:nth-of-type(1) p');
+            if (aboutEl) aboutEl.textContent = vendor.about || '';
+
+            // Update services
+            const servicesList = document.querySelector('.services-list');
+            if (servicesList && vendor.services) {
+                servicesList.innerHTML = vendor.services.map(service => `<li>${service}</li>`).join('');
+            }
+
+            // Update packages
+            const packagesSection = document.querySelector('.detail-section:nth-of-type(2)');
+            if (packagesSection && vendor.packages) {
+                packagesSection.innerHTML = '<h2>Packages</h2>' + vendor.packages.map(pkg => `
+                    <div class="price-card">
+                        <h3>${escapeHtml(pkg.name)}</h3>
+                        <p>${escapeHtml(pkg.description)}</p>
+                        <div class="price">$${pkg.price}</div>
+                        <ul style="margin: 1rem 0; list-style: none;">
+                            ${pkg.features.map(f => `<li>✓ ${escapeHtml(f)}</li>`).join('')}
+                        </ul>
+                        <button class="btn select-package-btn" data-vendor-name="${escapeHtml(vendor.name)}" data-package-name="${escapeHtml(pkg.name)}" data-price="${pkg.price}" data-vendor-id="${vendor.id || vendor._id}">Select Package</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+        }
+
+        // Handle package selection with GPay
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('select-package-btn')) {
+                const btn = e.target;
+                const vendorName = btn.getAttribute('data-vendor-name');
+                const packageName = btn.getAttribute('data-package-name');
+                const price = btn.getAttribute('data-price');
+                const vendorId = btn.getAttribute('data-vendor-id');
+                
+                if (currentVendor) {
+                    openBookingModalWithPackage(currentVendor, packageName, price);
+                } else {
+                    loadVendor().then(() => {
+                        if (currentVendor) {
+                            openBookingModalWithPackage(currentVendor, packageName, price);
+                        }
+                    });
+                }
+            }
+        });
+        
+        window.selectPackage = function(vendorName, packageName, price) {
+            if (currentVendor) {
+                openBookingModalWithPackage(currentVendor, packageName, price);
+            }
+        };
+        
+        function openBookingModalWithPackage(vendor, packageName, packagePrice) {
+            const modal = document.createElement('div');
+            modal.id = 'booking-modal';
+            modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:1000';
+            modal.innerHTML = `
+                <div style="background:var(--card);padding:2rem;border-radius:12px;max-width:500px;width:90%;max-height:90vh;overflow-y:auto">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+                        <h2 style="margin:0">Book ${escapeHtml(vendor.name)} - ${escapeHtml(packageName)}</h2>
+                        <button id="close-booking-modal" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--dark)">&times;</button>
+                    </div>
+                    <div style="background:#f0f9ff;padding:1rem;border-radius:8px;margin-bottom:1.5rem">
+                        <div style="font-size:0.9rem;color:#6b7280;margin-bottom:0.5rem">Selected Package</div>
+                        <div style="font-size:1.2rem;font-weight:bold;color:var(--primary)">${escapeHtml(packageName)}</div>
+                        <div style="font-size:1.5rem;font-weight:bold;color:var(--primary);margin-top:0.5rem">$${packagePrice}</div>
+                    </div>
+                    <form id="vendor-booking-form">
+                        <div style="display:flex;flex-direction:column;gap:1rem">
+                            <input type="text" id="vendor-booking-name" placeholder="Full Name" required style="padding:.75rem;border:1px solid #e5e7eb;border-radius:6px" />
+                            <input type="tel" id="vendor-booking-phone" placeholder="Phone Number" required style="padding:.75rem;border:1px solid #e5e7eb;border-radius:6px" />
+                            <input type="email" id="vendor-booking-email" placeholder="Email" style="padding:.75rem;border:1px solid #e5e7eb;border-radius:6px" />
+                            <input type="date" id="vendor-booking-date" placeholder="Event Date" required style="padding:.75rem;border:1px solid #e5e7eb;border-radius:6px" />
+                            <textarea id="vendor-booking-notes" placeholder="Special requests or notes" rows="3" style="padding:.75rem;border:1px solid #e5e7eb;border-radius:6px;resize:vertical"></textarea>
+                        </div>
+                        <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap">
+                            <button type="button" id="vendor-gpay-btn" class="btn" style="background:#4285f4;color:white;display:flex;align-items:center;gap:.5rem;flex:1;min-width:200px;justify-content:center">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                                    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                                </svg>
+                                Pay $${packagePrice} with Google Pay
+                            </button>
+                        </div>
+                        <div id="vendor-booking-status" style="margin-top:1rem;padding:.75rem;border-radius:6px;display:none"></div>
+                    </form>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            
+            // GPay phone number (you can change this)
+            const gpayPhoneNumber = '919876543210';
+            const gpayUrl = `https://pay.google.com/gp/v/save/${gpayPhoneNumber}?amount=${packagePrice}`;
+            
+            // Close modal
+            document.getElementById('close-booking-modal').addEventListener('click', () => {
+                modal.remove();
+            });
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.remove();
+            });
+            
+            // Handle GPay booking
+            const gpayBtn = document.getElementById('vendor-gpay-btn');
+            const bookingForm = document.getElementById('vendor-booking-form');
+            const bookingStatus = document.getElementById('vendor-booking-status');
+            
+            gpayBtn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                const name = document.getElementById('vendor-booking-name').value.trim();
+                const phone = document.getElementById('vendor-booking-phone').value.trim();
+                const email = document.getElementById('vendor-booking-email').value.trim();
+                const date = document.getElementById('vendor-booking-date').value;
+                const notes = document.getElementById('vendor-booking-notes').value.trim();
+                
+                if (!name || !phone || !date) {
+                    bookingStatus.style.display = 'block';
+                    bookingStatus.style.background = '#fee2e2';
+                    bookingStatus.style.color = '#dc2626';
+                    bookingStatus.textContent = 'Please fill in all required fields';
+                    return;
+                }
+                
+                gpayBtn.disabled = true;
+                gpayBtn.textContent = 'Processing...';
+                
+                try {
+                    const bookingData = {
+                        vendorId: vendor.id || vendor._id,
+                        vendorName: vendor.name,
+                        packageName: packageName,
+                        packagePrice: packagePrice,
+                        name: name,
+                        phone: phone,
+                        email: email,
+                        eventDate: date,
+                        notes: notes,
+                        status: 'pending',
+                        createdAt: new Date().toISOString()
+                    };
+                    
+                    // Save to localStorage (or call API)
+                    const bookings = JSON.parse(localStorage.getItem('vendorBookings') || '[]');
+                    bookings.push({ ...bookingData, _id: Date.now().toString() });
+                    localStorage.setItem('vendorBookings', JSON.stringify(bookings));
+                    
+                    // Open GPay payment
+                    window.open(gpayUrl, '_blank');
+                    
+                    bookingStatus.style.display = 'block';
+                    bookingStatus.style.background = '#d1fae5';
+                    bookingStatus.style.color = '#065f46';
+                    bookingStatus.innerHTML = `✓ Booking confirmed! Payment link opened.<br><small>Booking ID: ${Date.now()}</small>`;
+                    
+                    bookingForm.reset();
+                    
+                    setTimeout(() => {
+                        modal.remove();
+                        alert('Booking confirmed! Check your email for confirmation.');
+                    }, 2000);
+                } catch (err) {
+                    bookingStatus.style.display = 'block';
+                    bookingStatus.style.background = '#fee2e2';
+                    bookingStatus.style.color = '#dc2626';
+                    bookingStatus.textContent = 'Error: ' + (err.message || 'Unknown error');
+                    gpayBtn.disabled = false;
+                    gpayBtn.innerHTML = `
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                        </svg>
+                        Pay $${packagePrice} with Google Pay
+                    `;
+                }
+            });
+        }
+
+        // Booking functionality
+        function openBookingModal(vendor) {
+            currentVendor = vendor;
+            // Create booking modal
+            const modal = document.createElement('div');
+            modal.id = 'booking-modal';
+            modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:1000';
+            modal.innerHTML = `
+                <div style="background:var(--card);padding:2rem;border-radius:12px;max-width:500px;width:90%;max-height:90vh;overflow-y:auto">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+                        <h2 style="margin:0">Book ${escapeHtml(vendor.name)}</h2>
+                        <button id="close-booking-modal" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--dark)">&times;</button>
+                    </div>
+                    <form id="vendor-booking-form">
+                        <div style="display:flex;flex-direction:column;gap:1rem">
+                            <input type="text" id="vendor-booking-name" placeholder="Full Name" required style="padding:.75rem;border:1px solid #e5e7eb;border-radius:6px" />
+                            <input type="tel" id="vendor-booking-phone" placeholder="Phone Number" required style="padding:.75rem;border:1px solid #e5e7eb;border-radius:6px" />
+                            <input type="email" id="vendor-booking-email" placeholder="Email" style="padding:.75rem;border:1px solid #e5e7eb;border-radius:6px" />
+                            <input type="date" id="vendor-booking-date" placeholder="Event Date" required style="padding:.75rem;border:1px solid #e5e7eb;border-radius:6px" />
+                            <textarea id="vendor-booking-notes" placeholder="Special requests or notes" rows="3" style="padding:.75rem;border:1px solid #e5e7eb;border-radius:6px;resize:vertical"></textarea>
+                        </div>
+                        <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap">
+                            <button type="button" id="vendor-gpay-btn" class="btn" style="background:#4285f4;color:white;display:flex;align-items:center;gap:.5rem;flex:1;min-width:200px;justify-content:center">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                                    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                                    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                                    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                                    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                                </svg>
+                                Pay with Google Pay
+                            </button>
+                            <a id="vendor-gpay-link" href="#" target="_blank" style="color:#4285f4;text-decoration:none;font-weight:500;display:flex;align-items:center;padding:.75rem">Open GPay Link</a>
+                        </div>
+                        <div id="vendor-booking-status" style="margin-top:1rem;padding:.75rem;border-radius:6px;display:none"></div>
+                    </form>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            
+            // Set GPay link
+            const gpayPhoneNumber = '919876543210'; // Replace with your GPay number
+            const gpayAmount = vendor.startingPrice || '500';
+            const gpayUrl = `https://pay.google.com/gp/v/save/${gpayPhoneNumber}`;
+            document.getElementById('vendor-gpay-link').href = gpayUrl;
+            
+            // Close modal
+            document.getElementById('close-booking-modal').addEventListener('click', () => {
+                modal.remove();
+            });
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.remove();
+            });
+            
+            // Handle booking
+            const gpayBtn = document.getElementById('vendor-gpay-btn');
+            const bookingForm = document.getElementById('vendor-booking-form');
+            const bookingStatus = document.getElementById('vendor-booking-status');
+            
+            gpayBtn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                const name = document.getElementById('vendor-booking-name').value.trim();
+                const phone = document.getElementById('vendor-booking-phone').value.trim();
+                const email = document.getElementById('vendor-booking-email').value.trim();
+                const date = document.getElementById('vendor-booking-date').value;
+                const notes = document.getElementById('vendor-booking-notes').value.trim();
+                
+                if (!name || !phone || !date) {
+                    bookingStatus.style.display = 'block';
+                    bookingStatus.style.background = '#fee2e2';
+                    bookingStatus.style.color = '#dc2626';
+                    bookingStatus.textContent = 'Please fill in all required fields';
+                    return;
+                }
+                
+                gpayBtn.disabled = true;
+                gpayBtn.textContent = 'Processing...';
+                
+                try {
+                    // Create booking record (you can add API endpoint for vendor bookings)
+                    const bookingData = {
+                        vendorId: vendorId,
+                        vendorName: vendor.name,
+                        name: name,
+                        phone: phone,
+                        email: email,
+                        eventDate: date,
+                        notes: notes,
+                        status: 'pending',
+                        createdAt: new Date().toISOString()
+                    };
+                    
+                    // Save to localStorage (or call API)
+                    const bookings = JSON.parse(localStorage.getItem('vendorBookings') || '[]');
+                    bookings.push({ ...bookingData, _id: Date.now().toString() });
+                    localStorage.setItem('vendorBookings', JSON.stringify(bookings));
+                    
+                    // Open GPay payment
+                    const paymentUrl = `https://pay.google.com/gp/v/save/${gpayPhoneNumber}?amount=${gpayAmount}`;
+                    window.open(paymentUrl, '_blank');
+                    
+                    bookingStatus.style.display = 'block';
+                    bookingStatus.style.background = '#d1fae5';
+                    bookingStatus.style.color = '#065f46';
+                    bookingStatus.innerHTML = `✓ Booking confirmed! Payment link opened.<br><small>Booking ID: ${Date.now()}</small>`;
+                    
+                    bookingForm.reset();
+                    
+                    setTimeout(() => {
+                        modal.remove();
+                        alert('Booking confirmed! Check your email for confirmation.');
+                    }, 2000);
+                } catch (err) {
+                    bookingStatus.style.display = 'block';
+                    bookingStatus.style.background = '#fee2e2';
+                    bookingStatus.style.color = '#dc2626';
+                    bookingStatus.textContent = 'Error: ' + (err.message || 'Unknown error');
+                    gpayBtn.disabled = false;
+                    gpayBtn.innerHTML = `
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                        </svg>
+                        Pay with Google Pay
+                    `;
+                }
+            });
+        }
+        
+        // Attach Book Now button handler
+        document.addEventListener('DOMContentLoaded', () => {
+            loadVendor().then(() => {
+                const bookBtn = document.getElementById('book-now-btn');
+                if (bookBtn) {
+                    bookBtn.addEventListener('click', () => {
+                        if (currentVendor) {
+                            openBookingModal(currentVendor);
+                        } else {
+                            // Load vendor first if not loaded
+                            loadVendor().then(() => {
+                                if (currentVendor) {
+                                    openBookingModal(currentVendor);
+                                }
+                            });
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

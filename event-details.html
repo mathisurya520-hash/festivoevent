@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details - EventEase</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary: #f97316;
+            --accent: #ec4899;
+            --light: #f9fafb;
+            --dark: #1f2937;
+            --card: #ffffff;
+            --muted-text: #6b7280;
+        }
+
+        body.dark {
+            --primary: #7c3aed;
+            --primary-dark: #6d28d9;
+            --secondary: #fb923c;
+            --accent: #f472b6;
+            --light: #0b1220;
+            --dark: #e6eef8;
+            --card: #0f1724;
+            --muted-text: #9aa4b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            transition: background-color 240ms ease, color 240ms ease;
+        }
+
+        header {
+            background: linear-gradient(120deg, var(--primary), var(--accent));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .theme-toggle {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.18);
+            color: white;
+            padding: 0.5rem 0.6rem;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: background-color 180ms, border-color 180ms;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.18);
+        }
+
+        .event-hero {
+            background: var(--card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .event-hero img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .event-info {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            transition: background-color 240ms ease;
+        }
+
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .event-header h1 {
+            font-size: 2rem;
+            color: var(--dark);
+        }
+
+        .event-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .detail-section h2 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .detail-section p {
+            color: var(--muted-text);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e5e7eb;
+            color: var(--dark);
+        }
+
+        body.dark .features-list li {
+            border-bottom-color: #374151;
+        }
+
+        .features-list li:before {
+            content: '✓ ';
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            margin-right: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: #ea580c;
+        }
+
+        .tips-card {
+            background: var(--card);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: background-color 240ms ease;
+        }
+
+        .tips-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .tips-card p {
+            color: var(--muted-text);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-glass-cheers"></i>
+                <span>FESTIVO</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#events-app">Events</a></li>
+                    <li><a href="index.html#vendor-section">Vendors</a></li>
+                    <li><a href="index.html#footer">Contact</a></li>
+                </ul>
+            </nav>
+            <button id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Toggle dark mode">
+                <i id="theme-icon" class="fas fa-moon"></i>
+                <span id="theme-label">Dark</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="event-hero" id="eventHero"></div>
+
+        <div class="event-info">
+            <div class="event-header">
+                <div>
+                    <h1 id="eventTitle">Wedding Planning</h1>
+                    <p id="eventSubtitle" style="color: var(--muted-text); margin-top: 0.5rem;"></p>
+                </div>
+            </div>
+
+            <div class="event-details">
+                <div class="detail-section">
+                    <h2>About This Event</h2>
+                    <p id="eventDescription"></p>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Key Features</h2>
+                    <ul class="features-list" id="featuresList"></ul>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem;">
+                <button class="btn btn-secondary" onclick="window.location.href='vendor-details.html?id=1'">View Vendors</button>
+                <button class="btn" onclick="window.location.href='index.html'">Plan Your Event</button>
+            </div>
+        </div>
+
+        <div id="tipsSection"></div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 EventEase. All rights reserved.</p>
+    </footer>
+
+    <script src="/js/theme.js"></script>
+    <script>
+        // Event data
+        const events = {
+            wedding: {
+                title: 'Weddings',
+                subtitle: 'Complete Wedding Planning Guide',
+                image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+                description: 'Plan your perfect wedding with our comprehensive guide. From pre-wedding ceremonies like Haldi and Mehndi to the grand reception, we help you organize every detail. Our platform connects you with top vendors for decorations, catering, photography, and entertainment.',
+                features: [
+                    'Haldi ceremony planning',
+                    'Mehndi event coordination',
+                    'Sangeet night organization',
+                    'Wedding reception setup',
+                    'Guest management',
+                    'Budget tracking',
+                    'Vendor coordination',
+                    'Timeline management'
+                ],
+                tips: [
+                    { title: 'Tip 1: Start Early', text: 'Begin planning at least 6 months in advance to get the best vendors and venues.' },
+                    { title: 'Tip 2: Set a Budget', text: 'Determine your total budget and allocate it across different categories.' },
+                    { title: 'Tip 3: Create a Timeline', text: 'Make a detailed timeline for all pre-wedding events and the main wedding day.' }
+                ]
+            },
+            birthday: {
+                title: 'Birthday Parties',
+                subtitle: 'Celebrate with Style',
+                image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+                description: 'Make birthdays memorable with our complete party planning solutions. From kids\' parties to milestone celebrations, we help organize venues, entertainment, catering, and decorations tailored to the celebrant\'s age and preferences.',
+                features: [
+                    'Theme selection',
+                    'Venue booking',
+                    'Cake and catering',
+                    'Entertainment and games',
+                    'Decoration setup',
+                    'Guest list management',
+                    'Party favors',
+                    'Photography services'
+                ],
+                tips: [
+                    { title: 'Tip 1: Know Your Budget', text: 'Set a clear budget before starting to plan your birthday party.' },
+                    { title: 'Tip 2: Choose a Theme', text: 'Select a fun theme that appeals to the celebrant.' },
+                    { title: 'Tip 3: Plan Activities', text: 'Arrange games and entertainment to keep guests engaged.' }
+                ]
+            },
+            babyshower: {
+                title: 'Baby Showers',
+                subtitle: 'Welcome the New Arrival',
+                image: 'https://images.unsplash.com/photo-1591696205602-2f950c417dad?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+                description: 'Plan a beautiful baby shower celebration with our expert guidance. We help organize elegant venues, themed decorations, games, and refreshments. Create lasting memories as you celebrate the upcoming arrival of the baby.',
+                features: [
+                    'Theme planning',
+                    'Venue decoration',
+                    'Game organization',
+                    'Catering and refreshments',
+                    'Gift registry setup',
+                    'Guest invitation',
+                    'Photography',
+                    'Keepsake arrangements'
+                ],
+                tips: [
+                    { title: 'Tip 1: Plan 2-3 Months Ahead', text: 'Start organizing about 8-12 weeks before the due date.' },
+                    { title: 'Tip 2: Choose an Appropriate Time', text: 'Schedule the shower about 4-6 weeks before the due date.' },
+                    { title: 'Tip 3: Include Fun Games', text: 'Plan interactive games and activities for entertainment.' }
+                ]
+            },
+            corporate: {
+                title: 'Corporate Events',
+                subtitle: 'Professional Excellence',
+                image: 'https://images.unsplash.com/photo-1560448204-603b3fc33ddc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+                description: 'Organize impactful corporate events with professional management. From conferences and seminars to team-building activities and product launches, we ensure every detail reflects your company\'s values and objectives.',
+                features: [
+                    'Conference organization',
+                    'Seminar coordination',
+                    'Team-building activities',
+                    'Product launch events',
+                    'Award ceremonies',
+                    'Corporate dinners',
+                    'Audio-visual setup',
+                    'Speaker management'
+                ],
+                tips: [
+                    { title: 'Tip 1: Define Goals', text: 'Clearly define the objectives and expected outcomes.' },
+                    { title: 'Tip 2: Professional Branding', text: 'Ensure all materials reflect your company\'s brand identity.' },
+                    { title: 'Tip 3: Engage Attendees', text: 'Plan interactive sessions to keep participants engaged.' }
+                ]
+            }
+        };
+
+        // Get event type from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const eventType = urlParams.get('type') || 'wedding';
+        const eventData = events[eventType];
+
+        // Set page content
+        document.addEventListener('DOMContentLoaded', () => {
+            if (eventData) {
+                document.title = eventData.title + ' - EventEase';
+                document.getElementById('eventTitle').textContent = eventData.title;
+                document.getElementById('eventSubtitle').textContent = eventData.subtitle;
+                document.getElementById('eventDescription').textContent = eventData.description;
+                document.getElementById('eventHero').innerHTML = `<img src="${eventData.image}" alt="${eventData.title}">`;
+                
+                const featuresList = document.getElementById('featuresList');
+                featuresList.innerHTML = eventData.features.map(f => `<li>${f}</li>`).join('');
+
+                const tipsSection = document.getElementById('tipsSection');
+                tipsSection.innerHTML = '<h2 style="margin-bottom: 1.5rem; color: var(--primary);">Planning Tips</h2>' + 
+                    eventData.tips.map(tip => `
+                        <div class="tips-card">
+                            <h3>${tip.title}</h3>
+                            <p>${tip.text}</p>
+                        </div>
+                    `).join('');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Test</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --light: #f9fafb;
+            --dark: #1f2937;
+            --card: #ffffff;
+        }
+
+        body.dark {
+            --primary: #7c3aed;
+            --light: #0b1220;
+            --dark: #e6eef8;
+            --card: #0f1724;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            transition: background-color 240ms ease, color 240ms ease;
+            padding: 2rem;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .card {
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Theme Test Page</h1>
+        <button id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Toggle dark mode">
+            <i id="theme-icon" class="fas fa-moon"></i>
+            <span id="theme-label">Dark</span>
+        </button>
+        <span id="theme-live" style="display:none;"></span>
+    </header>
+
+    <div class="card">
+        <h2>Test Content</h2>
+        <p>Click the theme toggle button to switch between light and dark modes.</p>
+        <p id="status">Current mode: Light</p>
+    </div>
+
+    <div class="card">
+        <h2>How It Works</h2>
+        <p>✓ Theme preference is saved to localStorage</p>
+        <p>✓ Colors transition smoothly</p>
+        <p>✓ All elements respond to theme changes</p>
+    </div>
+
+    <script>
+        console.log('=== THEME TEST PAGE ===');
+        
+        function initTheme() {
+            console.log('initTheme() called at:', new Date().toLocaleTimeString());
+            
+            const toggle = document.getElementById('theme-toggle');
+            const icon = document.getElementById('theme-icon');
+            const label = document.getElementById('theme-label');
+            const status = document.getElementById('status');
+            
+            console.log('Elements found:');
+            console.log('- toggle:', !!toggle);
+            console.log('- icon:', !!icon);
+            console.log('- label:', !!label);
+            console.log('- status:', !!status);
+            
+            if (!toggle || !icon || !label) {
+                console.error('❌ Required elements not found!');
+                return;
+            }
+
+            // Check localStorage
+            let isDark = localStorage.getItem('theme') === 'dark';
+            console.log('localStorage theme:', localStorage.getItem('theme'));
+            console.log('isDark from localStorage:', isDark);
+            
+            if (localStorage.getItem('theme') === null) {
+                isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                console.log('No saved theme, using system preference:', isDark);
+            }
+
+            function applyTheme(dark) {
+                console.log('applyTheme(' + dark + ')');
+                document.body.classList.toggle('dark', dark);
+                localStorage.setItem('theme', dark ? 'dark' : 'light');
+                toggle.setAttribute('aria-pressed', dark);
+                icon.className = dark ? 'fas fa-sun' : 'fas fa-moon';
+                label.textContent = dark ? 'Light' : 'Dark';
+                if (status) {
+                    status.textContent = `Current mode: ${dark ? 'Dark 🌙' : 'Light ☀️'}`;
+                }
+                console.log('✓ Theme applied - body.class:', document.body.className);
+            }
+
+            applyTheme(isDark);
+
+            toggle.addEventListener('click', function(e) {
+                console.log('✓ Toggle button clicked!');
+                e.preventDefault();
+                const currentlyDark = document.body.classList.contains('dark');
+                console.log('currentlyDark:', currentlyDark);
+                applyTheme(!currentlyDark);
+            });
+
+            console.log('✓ Theme initialization complete!');
+        }
+
+        // Try multiple approaches
+        console.log('document.readyState:', document.readyState);
+        
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function() {
+                console.log('✓ DOMContentLoaded fired');
+                initTheme();
+            });
+        } else {
+            console.log('✓ Document already loaded, calling initTheme directly');
+            initTheme();
+        }
+
+        // Backup - call after 100ms
+        setTimeout(function() {
+            console.log('✓ Running backup theme init');
+            initTheme();
+        }, 100);
+    </script>
+</body>
+</html>

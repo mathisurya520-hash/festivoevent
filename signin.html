@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - EventEase</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary: #f97316;
+            --accent: #ec4899;
+            --light: #f9fafb;
+            --dark: #1f2937;
+            --card: #ffffff;
+            --muted-text: #6b7280;
+        }
+
+        body.dark {
+            --primary: #7c3aed;
+            --primary-dark: #6d28d9;
+            --secondary: #fb923c;
+            --accent: #f472b6;
+            --light: #0b1220;
+            --dark: #e6eef8;
+            --card: #0f1724;
+            --muted-text: #9aa4b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 240ms ease, color 240ms ease;
+        }
+
+        header {
+            background: linear-gradient(120deg, var(--primary), var(--accent));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .theme-toggle {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.18);
+            color: white;
+            padding: 0.5rem 0.6rem;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: background-color 180ms, border-color 180ms;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.18);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .signin-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .signin-card {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            transition: background-color 240ms ease;
+        }
+
+        .signin-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .signin-header h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .signin-header p {
+            color: var(--muted-text);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+            background: var(--card);
+            color: var(--dark);
+        }
+
+        body.dark .form-group input {
+            border-color: #374151;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .demo-btn {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .demo-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            display: none;
+            background: #fee2e2;
+            padding: 0.75rem;
+            border-radius: 8px;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--dark);
+        }
+
+        .footer-text a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            text-align: center;
+            color: var(--muted-text);
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: #e5e7eb;
+        }
+
+        body.dark .divider::before {
+            background: #374151;
+        }
+
+        .divider span {
+            background: var(--card);
+            padding: 0 0.5rem;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <i class="fas fa-glass-cheers"></i>
+                <span>FESTIVO</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#events-app">Events</a></li>
+                    <li><a href="index.html#vendor-section">Vendors</a></li>
+                    <li><a href="index.html#footer">Contact</a></li>
+                </ul>
+            </nav>
+            <div style="display:flex;align-items:center;gap:1rem">
+                <div id="user-profile-indicator" style="display:none;position:relative">
+                    <div id="user-profile-btn" style="display:flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);padding:0.4rem 0.8rem;border-radius:999px;cursor:pointer;transition:background-color 180ms">
+                        <div id="user-avatar" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:0.9rem"></div>
+                        <span id="user-name-display" style="font-weight:500;font-size:0.9rem"></span>
+                        <i class="fas fa-chevron-down" style="font-size:0.7rem"></i>
+                    </div>
+                    <div id="user-profile-menu" style="position:absolute;top:calc(100% + 0.5rem);right:0;background:white;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.15);min-width:200px;display:none;z-index:1000;padding:0.5rem 0">
+                        <div style="padding:0.75rem 1rem;border-bottom:1px solid #e5e7eb">
+                            <div style="font-weight:600;color:#1f2937" id="user-menu-name"></div>
+                            <div style="font-size:0.85rem;color:#6b7280;margin-top:0.25rem" id="user-menu-email"></div>
+                        </div>
+                        <button id="user-logout-btn" style="width:100%;padding:0.75rem 1rem;text-align:left;background:none;border:none;color:#1f2937;cursor:pointer;transition:background-color 0.2s;display:flex;align-items:center;gap:0.5rem">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Sign Out</span>
+                        </button>
+                    </div>
+                </div>
+                <button id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Toggle dark mode">
+                    <i id="theme-icon" class="fas fa-moon"></i>
+                    <span id="theme-label">Dark</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="signin-container">
+        <div class="signin-card">
+            <div class="signin-header">
+                <h1>Welcome Back</h1>
+                <p>Sign in to your EventEase account</p>
+            </div>
+
+            <div class="error-message" id="errorMessage"></div>
+            
+            <form id="signin-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+                
+                <button type="submit" class="btn">Sign In</button>
+            </form>
+
+            <button id="demoBtn" class="demo-btn">Try Demo Account</button>
+
+            <div class="divider"><span>OR</span></div>
+            
+            <p class="footer-text">
+                Don't have an account? <a href="signup.html">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="/js/theme.js"></script>
+    <script type="module">
+        import { api } from './js/api.js';
+        
+        // User profile indicator
+        function initUserProfile() {
+            const userProfileIndicator = document.getElementById('user-profile-indicator');
+            const userProfileBtn = document.getElementById('user-profile-btn');
+            const userProfileMenu = document.getElementById('user-profile-menu');
+            const userLogoutBtn = document.getElementById('user-logout-btn');
+            const user = api.getCurrentUser();
+            
+            if (user) {
+                userProfileIndicator.style.display = 'block';
+                const userName = user.name || user.email?.split('@')[0] || 'User';
+                const userInitials = userName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                
+                document.getElementById('user-avatar').textContent = userInitials;
+                document.getElementById('user-name-display').textContent = userName;
+                document.getElementById('user-menu-name').textContent = userName;
+                document.getElementById('user-menu-email').textContent = user.email || '';
+                
+                userProfileBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isVisible = userProfileMenu.style.display === 'block';
+                    userProfileMenu.style.display = isVisible ? 'none' : 'block';
+                });
+                
+                document.addEventListener('click', (e) => {
+                    if (!userProfileIndicator.contains(e.target)) {
+                        userProfileMenu.style.display = 'none';
+                    }
+                });
+                
+                userLogoutBtn.addEventListener('click', () => {
+                    api.logout();
+                    window.location.reload();
+                });
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            initUserProfile();
+        });
+
+        const form = document.getElementById('signin-form');
+        const demoBtn = document.getElementById('demoBtn');
+        const errorMessage = document.getElementById('errorMessage');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorMessage.style.display = 'none';
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const result = await api.login(email, password);
+                if (result.userId) {
+                    window.location.href = 'index.html';
+                } else {
+                    errorMessage.textContent = result.message || 'Login failed';
+                    errorMessage.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                errorMessage.textContent = 'Login failed. Please try again.';
+                errorMessage.style.display = 'block';
+            }
+        });
+
+        demoBtn.addEventListener('click', async () => {
+            // Create demo account if it doesn't exist
+            await api.register('demo@eventease.com', 'demo123', 'Demo User').catch(() => {});
+            // Login with demo account
+            const result = await api.login('demo@eventease.com', 'demo123');
+            if (result.userId) {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>

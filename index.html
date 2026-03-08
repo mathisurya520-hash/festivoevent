@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventEase - Complete Event Planning Solution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary: #f97316;
+            --accent: #ec4899;
+            --light: #f9fafb;
+            --dark: #1f2937;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gray: #9ca3af;
+            --muted: #6b7280;
+            /* semantic variables */
+            --card: #ffffff;
+            --muted-text: #6b7280;
+            --header-bg: linear-gradient(120deg, var(--primary), var(--accent));
+        }
+
+        /* Dark theme overrides applied when <body> has class .dark */
+        body.dark {
+            --primary: #7c3aed;
+            --primary-dark: #6d28d9;
+            --secondary: #fb923c;
+            --accent: #f472b6;
+            --light: #0b1220; /* page bg */
+            --dark: #e6eef8;  /* text */
+            --card: #0f1724;
+            --muted-text: #9aa4b2;
+            --header-bg: linear-gradient(120deg, rgba(79,70,229,0.9), rgba(236,72,153,0.9));
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            transition: background-color 240ms ease, color 240ms ease;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: var(--header-bg);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+            padding: 4rem 0;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #ea580c;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Section Styles */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            font-size: 2rem;
+            color: var(--dark);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--muted);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Features Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .feature-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: background-color 240ms, box-shadow 240ms, transform 0.3s;
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        /* Event Types Grid */
+        .event-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .event-card {
+            background: var(--card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: background-color 240ms, box-shadow 240ms, transform 0.3s;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .event-img {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .event-content {
+            padding: 1.5rem;
+        }
+        
+        .event-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        /* App Sections */
+        .app-section {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 3rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: background-color 240ms, box-shadow 240ms;
+        }
+        
+        /* Filters */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+        }
+        
+        /* Vendors Grid */
+        .vendors {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .vendor-card {
+            background: var(--card);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: background-color 240ms, box-shadow 240ms, transform 0.3s;
+        }
+        
+        .vendor-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .vendor-img {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .vendor-content {
+            padding: 1.5rem;
+        }
+        
+        .vendor-content h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .vendor-content p {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .rating {
+            color: var(--warning);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* To-Do List */
+        .todo-container {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            transition: background-color 240ms, box-shadow 240ms;
+        }
+        
+        .todo-form {
+            display: flex;
+            margin-bottom: 1rem;
+        }
+        
+        .todo-form input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid var(--gray);
+            border-radius: 8px 0 0 8px;
+        }
+        
+        .todo-form button {
+            padding: 0.8rem 1.2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+        }
+        
+        .todo-list {
+            list-style: none;
+        }
+        
+        .todo-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem;
+            background: var(--card);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            transition: background-color 240ms, box-shadow 240ms;
+        }
+        
+        .todo-item input {
+            margin-right: 1rem;
+        }
+        
+        .todo-item.completed span {
+            text-decoration: line-through;
+            color: var(--gray);
+        }
+        
+        /* Collaboration Section */
+        .collaboration {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .collab-card {
+            flex: 1;
+            min-width: 280px;
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: background-color 240ms, box-shadow 240ms;
+        }
+        
+        .user-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        
+        .user-item {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--light);
+        }
+        
+        .user-item img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            object-fit: cover;
+        }
+        
+        /* Comments Section */
+        .comments-section {
+            margin-top: 3rem;
+        }
+        
+        .comment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .comment-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .comments-list {
+            list-style: none;
+        }
+        
+        .comment-item {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: background-color 240ms, box-shadow 240ms;
+        }
+
+        /* Theme toggle button styling (header) */
+        .theme-toggle {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.18);
+            color: white;
+            padding: 0.5rem 0.6rem;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight:600;
+            transition: background-color 180ms, border-color 180ms, color 180ms;
+        }
+        .theme-toggle:focus { outline: 2px solid rgba(255,255,255,0.28); }
+        .theme-toggle[aria-pressed="true"] { background: rgba(0,0,0,0.18); border-color: rgba(0,0,0,0.22); }
+        
+        .comment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .comment-header img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            object-fit: cover;
+        }
+        
+        .comment-author {
+            font-weight: 600;
+        }
+        
+        .comment-date {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        
+        .comment-content {
+            margin-bottom: 1rem;
+        }
+        
+        .comment-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .comment-actions button {
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .comment-actions button:hover {
+            color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: var(--light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #4b5563;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .event-types {
+                grid-template-columns: 1fr;
+            }
+            
+            .collaboration {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-glass-cheers"></i>
+                <span>FESTIVO</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#events-app">Events</a></li>
+                    <li><a href="#vendor-section">Vendors</a></li>
+                    <li><a href="#footer">Contact</a></li>
+                    <li><a href="signin.html">Sign In</a></li>
+                </ul>
+            </nav>
+            <!-- User profile and Theme toggle -->
+            <div style="display:flex;align-items:center;gap:1rem">
+                <div id="user-profile-indicator" style="display:none;position:relative">
+                    <div id="user-profile-btn" style="display:flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);padding:0.4rem 0.8rem;border-radius:999px;cursor:pointer;transition:background-color 180ms">
+                        <div id="user-avatar" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:0.9rem"></div>
+                        <span id="user-name-display" style="font-weight:500;font-size:0.9rem"></span>
+                        <i class="fas fa-chevron-down" style="font-size:0.7rem"></i>
+                    </div>
+                    <div id="user-profile-menu" style="position:absolute;top:calc(100% + 0.5rem);right:0;background:var(--card);border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.15);min-width:200px;display:none;z-index:1000;padding:0.5rem 0">
+                        <div style="padding:0.75rem 1rem;border-bottom:1px solid #e5e7eb">
+                            <div style="font-weight:600;color:var(--dark)" id="user-menu-name"></div>
+                            <div style="font-size:0.85rem;color:var(--muted-text);margin-top:0.25rem" id="user-menu-email"></div>
+                        </div>
+                        <button id="user-logout-btn" style="width:100%;padding:0.75rem 1rem;text-align:left;background:none;border:none;color:var(--dark);cursor:pointer;transition:background-color 0.2s;display:flex;align-items:center;gap:0.5rem">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Sign Out</span>
+                        </button>
+                    </div>
+                </div>
+                <button id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Toggle dark mode">
+                    <i id="theme-icon" class="fas fa-moon"></i>
+                    <span id="theme-label">Dark</span>
+                </button>
+                <span id="theme-live" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"> </span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Event Planning Made Effortless</h1>
+            <p>From weddings to birthdays and everything in between - plan your perfect event with our all-in-one event management platform.</p>
+            <a href="signin.html" class="btn btn-primary">Get Started</a>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Why Choose FESTIVO</h2>
+        <div class="features">
+            <div class="feature-card">
+                <i class="fas fa-money-bill-wave"></i>
+                <h3>Budget Management</h3>
+                <p>Set your budget and let us find the perfect vendors and services that fit within your price range.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-users"></i>
+                <h3>Guest Management</h3>
+                <p>Easily manage your guest list, send invitations, and track RSVPs all in one place.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-handshake"></i>
+                <h3>Vendor Coordination</h3>
+                <p>Connect with trusted vendors, compare quotes, and manage bookings seamlessly.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-list-check"></i>
+                <h3>To-Do Lists</h3>
+                <p>Stay organized with customizable checklists and timelines for your event planning.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Events We Handle</h2>
+        <p class="section-subtitle">We specialize in all types of events, not just weddings. From baby showers to corporate events, we've got you covered.</p>
+        <div class="event-types">
+            <div class="event-card">
+                <div class="event-img" style="background-image: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="event-content">
+                    <h3>Weddings</h3>
+                    <p>Complete wedding planning including Haldi, Mehndi, Sangeet, and reception.</p>
+                    <a href="event-details.html?type=wedding" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="event-card">
+                <div class="event-img" style="background-image: url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="event-content">
+                    <h3>Birthday Parties</h3>
+                    <p>From kids' parties to milestone celebrations, we've got you covered.</p>
+                    <a href="event-details.html?type=birthday" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="event-card">
+                <div class="event-img" style="background-image: url('https://images.unsplash.com/photo-1591696205602-2f950c417dad?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="event-content">
+                    <h3>Baby Showers</h3>
+                    <p>Beautifully organized baby showers that create lasting memories.</p>
+                    <a href="event-details.html?type=babyshower" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="event-card">
+                <div class="event-img" style="background-image: url('https://images.unsplash.com/photo-1560448204-603b3fc33ddc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="event-content">
+                    <h3>Corporate Events</h3>
+                    <p>Professional events that impress clients and motivate teams.</p>
+                    <a href="event-details.html?type=corporate" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container app-section" id="vendor-section">
+        <h2 class="section-title">Plan Your Event</h2>
+        
+        <div class="filters">
+            <div class="filter-group">
+                <label for="event-type">Event Type</label>
+                <select id="event-type">
+                    <option value="">Select Event Type</option>
+                    <option value="wedding">Wedding</option>
+                    <option value="birthday">Birthday Party</option>
+                    <option value="baby-shower">Baby Shower</option>
+                    <option value="corporate">Corporate Event</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="budget">Budget ($)</label>
+                <input type="range" id="budget" min="500" max="10000" step="500" value="5000">
+                <output id="budget-value">5000</output>
+            </div>
+            <div class="filter-group">
+                <label for="guests">Number of Guests</label>
+                <input type="number" id="guests" min="10" max="500" value="50">
+            </div>
+            <div class="filter-group">
+                <label for="cuisine">Cuisine Preference</label>
+                <select id="cuisine">
+                    <option value="">Any Cuisine</option>
+                    <option value="indian">Indian</option>
+                    <option value="italian">Italian</option>
+                    <option value="mexican">Mexican</option>
+                    <option value="chinese">Chinese</option>
+                </select>
+            </div>
+        </div>
+
+        <h3>Recommended Vendors</h3>
+        <div class="vendors">
+            <div class="vendor-card">
+                <div class="vendor-img" style="background-image: url('https://images.unsplash.com/photo-1560493676-04071c5f467b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="vendor-content">
+                    <h3>Elegant Decor</h3>
+                    <p>Wedding decorations and theme design</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>4.5 (120 reviews)</span>
+                    </div>
+                    <p>Starting from: <strong>1200</strong></p>
+                    <a href="vendor-details.html?id=1" class="btn btn-primary">Select Vendor</a>
+                </div>
+            </div>
+            <div class="vendor-card">
+                <div class="vendor-img" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="vendor-content">
+                    <h3>Tasty Catering</h3>
+                    <p>Multi-cuisine catering services</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>4.9 (95 reviews)</span>
+                    </div>
+                    <p>Starting from: <strong>$25 per plate</strong></p>
+                    <a href="vendor-details.html?id=2" class="btn btn-primary">Select Vendor</a>
+                </div>
+            </div>
+            <div class="vendor-card">
+                <div class="vendor-img" style="background-image: url('https://images.unsplash.com/photo-1519677100203-a0e668c92439?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="vendor-content">
+                    <h3>Melody Band</h3>
+                    <p>Live music for all occasions</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>4.2 (78 reviews)</span>
+                    </div>
+                    <p>Starting from: <strong>$800</strong></p>
+                    <a href="vendor-details.html?id=3" class="btn btn-primary">Select Vendor</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="todo-container">
+            <h3>Event To-Do List</h3>
+            <div class="todo-form">
+                <input type="text" id="todo-input" placeholder="Add a new task..." style="flex:1;padding:0.8rem;border:1px solid var(--gray);border-radius:8px 0 0 8px">
+                <button id="add-todo-btn" style="padding:0.8rem 1.2rem;background:var(--primary);color:white;border:none;border-radius:0 8px 8px 0;cursor:pointer"><i class="fas fa-plus"></i></button>
+            </div>
+            <ul id="todo-list" class="todo-list">
+                <!-- Todos will be loaded here -->
+            </ul>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Collaborate with Friends & Family</h2>
+        <div class="collaboration">
+            <div class="collab-card">
+                <h3>Team Members</h3>
+                <ul class="user-list">
+                    <li class="user-item">
+                        <div>
+                            <strong>Anusri</strong>
+                            <p>Event Manager</p>
+                        </div>
+                    </li>
+                    <li class="user-item">
+                        <div>
+                            <strong>ABARNA</strong>
+                            <p>Budget Coordinator</p>
+                        </div>
+                    </li>
+                    <li class="user-item">
+                        <div>
+                            <strong>BOMATHI & APARNA</strong>
+                            <p>Guest Manager</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="collab-card">
+                <h3>Add Team Member</h3>
+                <p>Invite friends or family to help plan your event</p>
+                <div class="todo-form">
+                    <input type="email" placeholder="Enter email address">
+                    <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+            <div class="collab-card">
+                <h3>Feedback & Ratings</h3>
+                <p>Share your experience and rate vendors after your event</p>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                </div>
+                <textarea id="feedback-message" placeholder="Share your experience..." rows="3" style="width: 100%; margin: 1rem 0; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--gray);"></textarea>
+                <button id="submit-feedback-btn" class="btn btn-primary" style="cursor:pointer">Submit Feedback</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="container app-section comments-section">
+        <h2 class="section-title">Interactive Comments & Discussion</h2>
+        <p class="section-subtitle">Share ideas, get feedback, and collaborate with your event planning team</p>
+        
+        <div class="comment-form">
+            <textarea placeholder="Add your comment or suggestion..."></textarea>
+            <button class="btn btn-primary">Post Comment</button>
+        </div>
+        
+        <ul class="comments-list">
+            <li class="comment-item">
+                <div class="comment-header">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="User">
+                    <div>
+                        <div class="comment-author">Michael Chen</div>
+                        <div class="comment-date">2 hours ago</div>
+                    </div>
+                </div>
+                <div class="comment-content">
+                    I think we should consider the outdoor venue option. It might be more expensive but would accommodate our guest count better.
+                </div>
+                <div class="comment-actions">
+                    <button><i class="fas fa-thumbs-up"></i> Like (3)</button>
+                    <button><i class="fas fa-reply"></i> Reply</button>
+                </div>
+            </li>
+            
+            <li class="comment-item">
+                <div class="comment-header">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="User">
+                    <div>
+                        <div class="comment-author">Priya Patel</div>
+                        <div class="comment-date">1 hour ago</div>
+                    </div>
+                </div>
+                <div class="comment-content">
+                    I agree with Michael. Also, we should check if they have a rain backup plan. The weather can be unpredictable this time of year.
+                </div>
+                <div class="comment-actions">
+                    <button><i class="fas fa-thumbs-up"></i> Like (5)</button>
+                    <button><i class="fas fa-reply"></i> Reply</button>
+                </div>
+            </li>
+            
+            <li class="comment-item">
+                <div class="comment-header">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="User">
+                    <div>
+                        <div class="comment-author">Sarah Johnson</div>
+                        <div class="comment-date">30 minutes ago</div>
+                    </div>
+                </div>
+                <div class="comment-content">
+                    Good points both! I've contacted the venue about both capacity and weather contingency. Waiting to hear back. Also, has everyone reviewed the catering options I shared?
+                </div>
+                <div class="comment-actions">
+                    <button><i class="fas fa-thumbs-up"></i> Like (2)</button>
+                    <button><i class="fas fa-reply"></i> Reply</button>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <footer id="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>EventEase</h3>
+                <p>Making event planning simple, affordable, and collaborative for everyone.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Testimonials</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Event Types</h3>
+                <ul>
+                    <li><a href="#">Weddings</a></li>
+                    <li><a href="#">Birthdays</a></li>
+                    <li><a href="#">Baby Showers</a></li>
+                    <li><a href="#">Corporate Events</a></li>
+                    <li><a href="#">Anniversaries</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <ul>
+                    <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                    <li><a href="#"><i class="fab fa-pinterest"></i> Pinterest</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 EventEase. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        // Importing API functions
+        import { api, fetchEvents, createEvent, updateEvent, deleteEvent } from '/js/api.js';
+
+        // Interactive functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if we have an event ID in URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const eventId = urlParams.get('eventId');
+            
+            if (eventId) {
+                loadEvent(eventId);
+            }
+            
+            // Budget slider
+            const budgetSlider = document.getElementById('budget');
+            const budgetValue = document.getElementById('budget-value');
+            
+            if (budgetSlider && budgetValue) {
+                budgetSlider.addEventListener('input', function() {
+                    budgetValue.textContent = '$' + this.value;
+                    filterVendors();
+                });
+            }
+            
+            // Guests slider
+            const guestsSlider = document.getElementById('guests-filter');
+            const guestsValue = document.getElementById('guests-value');
+            
+            if (guestsSlider && guestsValue) {
+                guestsSlider.addEventListener('input', function() {
+                    guestsValue.textContent = this.value;
+                    filterVendors();
+                });
+            }
+            
+            // Event form submission (using the events app form, not this one)
+            // This form is for the old event creation - keeping for compatibility
+            const eventForm = document.getElementById('event-form');
+            if (eventForm) {
+                eventForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    createNewEvent();
+                });
+            }
+            
+            // Todo list functionality - connected to backend
+            const addTodoBtn = document.getElementById('add-todo-btn');
+            const todoInput = document.getElementById('todo-input');
+            if (addTodoBtn && todoInput) {
+                addTodoBtn.addEventListener('click', async function() {
+                    const text = todoInput.value.trim();
+                    if (!text) return;
+                    
+                    // Get current event ID from the first event card or use a default
+                    const firstEventCard = document.querySelector('.event-card');
+                    const eventId = firstEventCard ? (firstEventCard.getAttribute('data-event-id') || 
+                        JSON.parse(decodeURIComponent(firstEventCard.getAttribute('data-ev')))?._id) : null;
+                    
+                    if (!eventId) {
+                        showToast('Please select an event first', 'error');
+                        return;
+                    }
+                    
+                    try {
+                        const apiClient = window.api || api;
+                        await apiClient.addTodo(eventId, text);
+                        todoInput.value = '';
+                        await loadTodosForEvent(eventId);
+                        showToast('Todo added successfully!', 'success');
+                    } catch (err) {
+                        console.error('Error adding todo:', err);
+                        showToast('Error adding todo: ' + (err.message || 'Unknown error'), 'error');
+                    }
+                });
+                
+                todoInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        addTodoBtn.click();
+                    }
+                });
+            }
+            
+            // Feedback submission - connected to backend
+            const submitFeedbackBtn = document.getElementById('submit-feedback-btn');
+            const feedbackMessage = document.getElementById('feedback-message');
+            if (submitFeedbackBtn && feedbackMessage) {
+                submitFeedbackBtn.addEventListener('click', async function() {
+                    const message = feedbackMessage.value.trim();
+                    if (!message) {
+                        showToast('Please enter your feedback', 'error');
+                        return;
+                    }
+                    
+                    // Get rating from stars (simplified - you can enhance this)
+                    const rating = document.querySelectorAll('.rating .fas.fa-star').length;
+                    
+                    this.disabled = true;
+                    this.textContent = 'Submitting...';
+                    
+                    try {
+                        const apiClient = window.api || api;
+                        await apiClient.submitFeedback(message, rating);
+                        feedbackMessage.value = '';
+                        showToast('✓ Feedback submitted successfully! Thank you!', 'success');
+                    } catch (err) {
+                        console.error('Error submitting feedback:', err);
+                        showToast('Error submitting feedback: ' + (err.message || 'Unknown error'), 'error');
+                    } finally {
+                        this.disabled = false;
+                        this.textContent = 'Submit Feedback';
+                    }
+                });
+            }
+            
+            // Generate share link
+            const shareBtn = document.getElementById('generate-share');
+            if (shareBtn) {
+                shareBtn.addEventListener('click', generateShareLink);
+            }
+            
+            // Comment form functionality
+            const commentForm = document.querySelector('.comment-form');
+            if (commentForm) {
+                commentForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const textarea = this.querySelector('textarea');
+                    if (textarea.value.trim() !== '') {
+                        addComment(textarea.value);
+                        textarea.value = '';
+                    }
+                });
+            }
+        });
+
+        // Create a new event (renamed to avoid conflict with imported createEvent)
+        async function createNewEvent() {
+            const eventType = document.getElementById('event-type').value;
+            const eventName = document.getElementById('event-name').value;
+            const budget = document.getElementById('budget').value;
+            const guests = document.getElementById('guests').value;
+            
+            try {
+                const eventData = {
+                    type: eventType,
+                    name: eventName,
+                    budget: budget,
+                    guests: guests
+                };
+                
+                const event = await createEvent(eventData);
+                showEventSection(event);
+                alert('Event created successfully!');
+            } catch (error) {
+                console.error('Error creating event:', error);
+                alert('Error creating event. Please try again.');
+            }
+        }
+
+        // Load an existing event
+        async function loadEvent(eventId) {
+            try {
+                const eventData = await api.getEvent(eventId);
+                showEventSection(eventData);
+                
+                // Note: These functions may not exist - they're for old functionality
+                // Load todos if function exists
+                if (typeof renderTodos === 'function' && eventData.todos) {
+                    renderTodos(eventData.todos);
+                }
+                
+                // Load vendors if function exists
+                if (typeof renderVendors === 'function' && eventData.vendors) {
+                    renderVendors(eventData.vendors);
+                }
+                
+                // Load ratings if function exists
+                if (typeof renderRatings === 'function' && eventData.ratings) {
+                    renderRatings(eventData.ratings);
+                }
+                
+            } catch (error) {
+                console.error('Error loading event:', error);
+                alert('Error loading event. It may not exist or there was a server error.');
+            }
+        }
+
+        // Show event section after creation/loading
+        function showEventSection(event) {
+            document.getElementById('create-event').style.display = 'none';
+            document.getElementById('event-section').style.display = 'block';
+            document.getElementById('todo-section').style.display = 'block';
+            document.getElementById('ratings-section').style.display = 'block';
+            
+            document.getElementById('current-event-name').textContent = event.name;
+            document.getElementById('current-budget').textContent = event.budget;
+            document.getElementById('current-guests').textContent = event.guests;
+            
+            // Set filter values
+            document.getElementById('budget-filter').value = event.budget;
+            document.getElementById('budget-value').textContent = '$' + event.budget;
+            document.getElementById('guests-filter').value = event.guests;
+            document.getElementById('guests-value').textContent = event.guests;
+            
+            // Store current event ID for API calls
+            window.currentEventId = event.id;
+        }
+
+        // Filter vendors based on budget and guests
+        function filterVendors() {
+            const budget = document.getElementById('budget-filter').value;
+            const guests = document.getElementById('guests-filter').value;
+            
+            // This would typically call an API endpoint to filter vendors
+            // For demo purposes, we'll just show a message
+            document.getElementById('vendor-list').innerHTML = `
+                <div class="vendor-item">
+                    <p>Filtering vendors for budget: $${budget} and ${guests} guests...</p>
+                    <p>In a real application, this would show vendor recommendations based on your filters.</p>
+                </div>
+            `;
+        }
+
+        // Load todos for an event - connected to backend (make globally accessible)
+        window.loadTodosForEvent = async function loadTodosForEvent(eventId) {
+            if (!eventId) return;
+            
+            try {
+                const apiClient = window.api || api;
+                const todos = await apiClient.getTodos(eventId);
+                renderTodos(todos);
+            } catch (err) {
+                console.error('Error loading todos:', err);
+            }
+        }
+
+        // Render todos list - connected to backend (make globally accessible)
+        window.renderTodos = function renderTodos(todos) {
+            const todoList = document.getElementById('todo-list');
+            if (!todoList) return;
+            
+            todoList.innerHTML = '';
+            
+            if (!todos || todos.length === 0) {
+                todoList.innerHTML = '<li style="padding:1rem;color:#6b7280;text-align:center">No todos yet. Add one above!</li>';
+                return;
+            }
+            
+            todos.forEach(todo => {
+                const li = document.createElement('li');
+                li.className = `todo-item ${todo.done ? 'completed' : ''}`;
+                li.innerHTML = `
+                    <input type="checkbox" ${todo.done ? 'checked' : ''} data-todo-id="${todo._id || todo.id}">
+                    <span>${escapeHtml(todo.text)}</span>
+                    <button class="delete-btn" data-todo-id="${todo._id || todo.id}" style="margin-left:auto;background:#ef4444;color:white;border:none;padding:0.4rem 0.8rem;border-radius:4px;cursor:pointer">Delete</button>
+                `;
+                todoList.appendChild(li);
+            });
+            
+            // Attach event listeners
+            todoList.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.addEventListener('change', async function() {
+                    const todoId = this.getAttribute('data-todo-id');
+                    const eventCard = document.querySelector('.event-card');
+                    const eventId = eventCard ? (eventCard.getAttribute('data-event-id') || 
+                        JSON.parse(decodeURIComponent(eventCard.getAttribute('data-ev')))?._id) : null;
+                    
+                    if (!eventId || !todoId) return;
+                    
+                    try {
+                        const apiClient = window.api || api;
+                        await apiClient.toggleTodo(eventId, todoId, this.checked);
+                        await loadTodosForEvent(eventId);
+                    } catch (err) {
+                        console.error('Error toggling todo:', err);
+                        this.checked = !this.checked; // Revert on error
+                    }
+                });
+            });
+            
+            todoList.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', async function() {
+                    const todoId = this.getAttribute('data-todo-id');
+                    const eventCard = document.querySelector('.event-card');
+                    const eventId = eventCard ? (eventCard.getAttribute('data-event-id') || 
+                        JSON.parse(decodeURIComponent(eventCard.getAttribute('data-ev')))?._id) : null;
+                    
+                    if (!eventId || !todoId) return;
+                    
+                    if (!confirm('Delete this todo item?')) return;
+                    
+                    try {
+                        const apiClient = window.api || api;
+                        await apiClient.deleteTodo(eventId, todoId);
+                        await loadTodosForEvent(eventId);
+                        showToast('Todo deleted successfully!', 'success');
+                    } catch (err) {
+                        console.error('Error deleting todo:', err);
+                        showToast('Error deleting todo: ' + (err.message || 'Unknown error'), 'error');
+                    }
+                });
+            });
+        }
+
+        // Generate shareable link
+        function generateShareLink() {
+            if (!window.currentEventId) {
+                alert('Please create or load an event first.');
+                return;
+            }
+            
+            const shareLink = document.getElementById('share-link');
+            shareLink.textContent = `${window.location.origin}?eventId=${window.currentEventId}`;
+            shareLink.style.display = 'block';
+        }
+
+        // Add a comment
+        async function addComment(text) {
+            if (!window.currentEventId) return;
+            
+            try {
+                // This would call your API to save the comment
+                // For demo purposes, we'll just add it to the UI
+                const commentsList = document.querySelector('.comments-list');
+                const newComment = document.createElement('li');
+                newComment.className = 'comment-item';
+                newComment.innerHTML = `
+                    <div class="comment-header">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="User">
+                        <div>
+                            <div class="comment-author">You</div>
+                            <div class="comment-date">Just now</div>
+                        </div>
+                    </div>
+                    <div class="comment-content">${text}</div>
+                    <div class="comment-actions">
+                        <button onclick="likeComment(this)"><i class="fas fa-thumbs-up"></i> Like (0)</button>
+                        <button><i class="fas fa-reply"></i> Reply</button>
+                    </div>
+                `;
+                
+                commentsList.prepend(newComment);
+            } catch (error) {
+                console.error('Error adding comment:', error);
+            }
+        }
+
+        // Like a comment
+        function likeComment(button) {
+            const actionText = button.textContent;
+            const count = parseInt(actionText.match(/\$(\d+)\$/)[1]) || 0;
+            button.textContent = actionText.replace(/\$\d+\$/, `(${count + 1})`);
+        }
+
+        // Render vendors
+        function renderVendors(vendors) {
+            const vendorList = document.getElementById('vendor-list');
+            vendorList.innerHTML = '';
+            
+            vendors.forEach(vendor => {
+                const vendorCard = document.createElement('div');
+                vendorCard.className = 'vendor-card';
+                vendorCard.innerHTML = `
+                    <div class="vendor-img" style="background-image: url('https://images.unsplash.com/photo-1560493676-04071c5f467b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="vendor-content">
+                        <h3>${vendor.name}</h3>
+                        <p>${vendor.category === 'decorations' ? 'Decorations' : 'Catering'} services</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>${vendor.baseRating} (${Math.floor(Math.random() * 100)} reviews)</span>
+                        </div>
+                        <p>Starting from: <strong>$${vendor.pricePerGuest * 50}/event</strong></p>
+                        <button class="btn btn-primary" onclick="rateVendor(${vendor.id})">Rate Vendor</button>
+                    </div>
+                `;
+                vendorList.appendChild(vendorCard);
+            });
+        }
+
+        // Render ratings
+        function renderRatings(ratings) {
+            const ratingsList = document.getElementById('ratings-list');
+            ratingsList.innerHTML = '';
+            
+            if (Object.keys(ratings).length === 0) {
+                ratingsList.innerHTML = '<p>No ratings yet. Rate vendors after your event!</p>';
+                return;
+            }
+            
+            for (const [vendorId, rating] of Object.entries(ratings)) {
+                const ratingDiv = document.createElement('div');
+                ratingDiv.innerHTML = `
+                    <h4>Vendor #${vendorId}</h4>
+                    <p>Average Rating: ${rating.average}/5 (${rating.count} reviews)</p>
+                `;
+                ratingsList.appendChild(ratingDiv);
+            }
+        }
+
+        // Rate a vendor (old functionality)
+        async function rateVendor(vendorId) {
+            const rating = prompt('Please rate this vendor from 1 to 5 stars:');
+            if (!rating || rating < 1 || rating > 5) {
+                alert('Please enter a valid rating between 1 and 5.');
+                return;
+            }
+            
+            try {
+                // Note: Rating API endpoint may not exist - this is old code
+                console.warn('Vendor rating functionality not fully implemented');
+                alert('Thank you for your rating! (Note: Rating not saved - feature not implemented)');
+            } catch (error) {
+                console.error('Error rating vendor:', error);
+                alert('Error submitting rating.');
+            }
+        }
+ </script>
+<script type="module">
+    import { api } from '/js/api.js';
+
+    // Make api functions available globally
+    window.api = api;
+    window.fetchEvents = api.getAllEvents;
+    window.createEvent = api.createEvent;
+    window.deleteEvent = api.deleteEvent;
+    
+    // Test API connection
+    console.log('API loaded and available on window.api');
+    console.log('API methods:', Object.keys(api));
+    
+    // Verify API is working
+    api.getAllEvents().then(events => {
+        console.log('✓ API connection test successful. Events loaded:', events?.length || 0);
+    }).catch(err => {
+        console.error('✗ API connection test failed:', err);
+        console.error('Make sure the server is running on http://localhost:3000');
+    });
+</script>
+<!-- Small events app to connect frontend to backend -->
+<script type="module">
+import { api } from '/js/api.js';
+
+        // User profile indicator functionality
+        function initUserProfile() {
+            const userProfileIndicator = document.getElementById('user-profile-indicator');
+            const userProfileBtn = document.getElementById('user-profile-btn');
+            const userProfileMenu = document.getElementById('user-profile-menu');
+            const userLogoutBtn = document.getElementById('user-logout-btn');
+            const user = api.getCurrentUser();
+            
+            if (user) {
+                // Show profile indicator
+                userProfileIndicator.style.display = 'block';
+                const userName = user.name || user.email?.split('@')[0] || 'User';
+                const userInitials = userName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                
+                document.getElementById('user-avatar').textContent = userInitials;
+                document.getElementById('user-name-display').textContent = userName;
+                document.getElementById('user-menu-name').textContent = userName;
+                document.getElementById('user-menu-email').textContent = user.email || '';
+                
+                // Toggle menu
+                userProfileBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isVisible = userProfileMenu.style.display === 'block';
+                    userProfileMenu.style.display = isVisible ? 'none' : 'block';
+                });
+                
+                // Close menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!userProfileIndicator.contains(e.target)) {
+                        userProfileMenu.style.display = 'none';
+                    }
+                });
+                
+                // Logout
+                userLogoutBtn.addEventListener('click', () => {
+                    api.logout();
+                    window.location.reload();
+                });
+            } else {
+                userProfileIndicator.style.display = 'none';
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            initUserProfile();
+    // Inject simple styles for the events panel
+    const style = document.createElement('style');
+    style.textContent = `
+        #events-app { max-width: 980px; margin: 1.25rem auto; }
+        #events-app .panel-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem; border-radius:10px; background: linear-gradient(90deg, #4f46e5, #8b5cf6); color:white; box-shadow: 0 6px 18px rgba(79,70,229,0.12); }
+        #events-app h2 { margin:0; font-size:1.1rem; letter-spacing:0.2px }
+        #events-app form { display:flex; gap:.5rem; flex-wrap:wrap; padding:1rem; background: #fff; border: 1px solid #f1f5f9; border-top: none; border-radius: 0 0 10px 10px; }
+        #events-app input[type="text"], #events-app input[type="date"], #events-app input[type="search"] { padding:.6rem .7rem; border-radius:8px; border:1px solid #e6edf3; background:#fbfdff; outline:none; box-shadow:none; }
+        #events-app .btn-primary { background: #4f46e5; color:white; border:none; padding:.55rem .9rem; border-radius:8px; cursor:pointer }
+        #events-app .btn-outline { background:transparent; color:#4f46e5; border:1px solid #c7cafe; padding:.45rem .7rem; border-radius:8px; cursor:pointer; transition:all 0.2s; font-weight:500; position:relative; z-index:10; user-select:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+        #events-app .btn-outline:hover { background:#4f46e5; color:white; border-color:#4f46e5; transform:translateY(-1px); box-shadow:0 2px 4px rgba(0,0,0,0.1) }
+        #events-app .btn-outline:active { transform:translateY(0); box-shadow:0 1px 2px rgba(0,0,0,0.1) }
+        #events-app .btn-outline:disabled { opacity:0.5; cursor:not-allowed; pointer-events:none }
+        #events-app .events-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap:1rem; margin-top:1rem }
+        .event-card { background: #fff; padding:1.25rem; border-radius:12px; box-shadow: 0 4px 12px rgba(16,24,40,0.08); border:1px solid #e5e7eb; transition: all 0.3s ease; cursor:pointer }
+        .event-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(16,24,40,0.12); border-color:#d1d5db }
+        .event-card:active { transform: translateY(-2px) }
+        .event-meta { color:#6b7280; font-size:.85rem; margin-top:.25rem }
+        .event-actions { display:flex; gap:.5rem; align-items:center; position:relative; z-index:20 }
+        .event-actions button { position:relative; z-index:30; -webkit-tap-highlight-color:rgba(0,0,0,0.1); touch-action:manipulation; will-change:transform }
+        .event-actions button:active { opacity:0.8; transform:scale(0.95) }
+        @media (max-width:640px){ #events-app form { padding:.75rem } }
+        /* Toast notifications */
+        #toast-container { position: fixed; right: 20px; bottom: 20px; z-index: 3000; display:flex; flex-direction:column; gap:8px; }
+        .toast { background: #111827; color: white; padding: .6rem .9rem; border-radius: 8px; box-shadow: 0 6px 18px rgba(2,6,23,0.2); min-width: 180px; display:flex; justify-content:space-between; align-items:center; gap:8px }
+        .toast.success { background: linear-gradient(90deg,#10b981,#059669); }
+        .toast.error { background: linear-gradient(90deg,#ef4444,#dc2626); }
+        .toast button { background: transparent; border: none; color: rgba(255,255,255,0.9); cursor:pointer; font-weight:600 }
+    `;
+    document.head.appendChild(style);
+
+    // Create the events panel
+    const app = document.createElement('div');
+    app.id = 'events-app';
+    app.innerHTML = `
+        <div class="panel-header">
+            <h2>Events</h2>
+            <div style="opacity:.9">Manage your events — create, view and delete</div>
+        </div>
+        <form id="create-event-form">
+            <input name="name" placeholder="Event name" required style="flex:1;min-width:160px" />
+            <input name="date" type="date" required />
+            <input name="location" placeholder="Location" />
+            <input name="description" placeholder="Description" style="flex:1;min-width:160px" />
+            <button type="submit" class="btn-primary">Create</button>
+        </form>
+        <div id="events-list" class="events-grid"></div>
+    `;
+
+        const container = document.querySelector('.container') || document.body;
+    container.insertBefore(app, container.firstChild);
+
+        // Create toast container and showToast helper (attach to window so modal can use it)
+        let toastContainer = document.getElementById('toast-container');
+        if (!toastContainer) {
+            toastContainer = document.createElement('div');
+            toastContainer.id = 'toast-container';
+            document.body.appendChild(toastContainer);
+        }
+
+        function showToast(message, type = 'success', timeout = 3000) {
+            const t = document.createElement('div');
+            t.className = 'toast ' + (type === 'error' ? 'error' : 'success');
+            t.innerHTML = `<div style="flex:1">${message}</div><button aria-label="close">×</button>`;
+            const btn = t.querySelector('button');
+            btn.addEventListener('click', () => t.remove());
+            toastContainer.appendChild(t);
+            setTimeout(() => { t.remove(); }, timeout);
+        }
+        window.showToast = showToast;
+
+    const listEl = document.getElementById('events-list');
+    const form = document.getElementById('create-event-form');
+    
+    // Handler functions for buttons (defined early so they're available)
+    function handleInviteClick(btn, card, id) {
+        console.log('📧 INVITE BUTTON CLICKED');
+        
+        // Visual feedback
+        const originalOpacity = btn.style.opacity;
+        btn.style.opacity = '0.7';
+        setTimeout(() => { btn.style.opacity = originalOpacity || '1'; }, 200);
+        
+        try {
+            if (!card) {
+                console.error('No event card found');
+                showToast('Error: Could not find event card', 'error');
+                return;
+            }
+            
+            const evData = card.getAttribute('data-ev');
+            if (!evData) {
+                console.error('No event data in card');
+                showToast('Error: Event data not found', 'error');
+                return;
+            }
+            
+            let eventObj;
+            try {
+                eventObj = JSON.parse(decodeURIComponent(evData));
+                console.log('✓ Event data parsed:', eventObj);
+            } catch (parseErr) {
+                console.error('Parse error:', parseErr);
+                showToast('Error: Could not parse event data', 'error');
+                return;
+            }
+            
+            if (window.openInviteModal && typeof window.openInviteModal === 'function') {
+                window.openInviteModal(eventObj);
+                console.log('✓ Invite modal opened successfully');
+            } else {
+                console.error('openInviteModal not available:', typeof window.openInviteModal);
+                showToast('Error: Invite feature not loaded. Please refresh the page.', 'error');
+            }
+        } catch (err) {
+            console.error('Invite error:', err);
+            showToast('Error: ' + (err.message || 'Unknown error'), 'error');
+        }
+    }
+    
+    function handleRSVPsClick(btn, card, id) {
+        console.log('👥 RSVPs BUTTON CLICKED');
+        
+        // Visual feedback
+        const originalOpacity = btn.style.opacity;
+        btn.style.opacity = '0.7';
+        setTimeout(() => { btn.style.opacity = originalOpacity || '1'; }, 200);
+        
+        try {
+            if (!card) {
+                console.error('No event card found');
+                showToast('Error: Could not find event card', 'error');
+                return;
+            }
+            
+            const evData = card.getAttribute('data-ev');
+            if (!evData) {
+                console.error('No event data in card');
+                showToast('Error: Event data not found', 'error');
+                return;
+            }
+            
+            let eventObj;
+            try {
+                eventObj = JSON.parse(decodeURIComponent(evData));
+                console.log('✓ Event data parsed for RSVPs:', eventObj);
+            } catch (parseErr) {
+                console.error('Parse error:', parseErr);
+                showToast('Error: Could not parse event data', 'error');
+                return;
+            }
+            
+            if (window.openRSVPTrackingModal && typeof window.openRSVPTrackingModal === 'function') {
+                window.openRSVPTrackingModal(eventObj);
+                console.log('✓ RSVP tracking modal opened successfully');
+            } else {
+                console.error('openRSVPTrackingModal not available:', typeof window.openRSVPTrackingModal);
+                showToast('Error: RSVP feature not loaded. Please refresh the page.', 'error');
+            }
+        } catch (err) {
+            console.error('RSVP tracking error:', err);
+            showToast('Error: ' + (err.message || 'Unknown error'), 'error');
+        }
+    }
+    
+    async function handleDeleteClick(btn, card, id) {
+        console.log('🗑️ DELETE BUTTON CLICKED, Event ID:', id);
+        
+        if (!id) {
+            console.error('No event ID found');
+            showToast('Error: Event ID not found', 'error');
+            return;
+        }
+        
+        if (!confirm('Are you sure you want to delete this event? This action cannot be undone.')) {
+            console.log('Delete cancelled by user');
+            return;
+        }
+    
+        // Disable button during deletion
+        btn.disabled = true;
+        const originalText = btn.textContent;
+        btn.textContent = 'Deleting...';
+        
+        try {
+            let apiClient = window.api;
+            if (!apiClient) {
+                console.log('Loading API dynamically...');
+                const apiModule = await import('/js/api.js');
+                apiClient = apiModule.api;
+                window.api = apiClient;
+            }
+            
+            if (!apiClient) {
+                throw new Error('API client not available');
+            }
+            
+            console.log('Calling deleteEvent API with ID:', id);
+            await apiClient.deleteEvent(id);
+            console.log('✓ Delete API response received');
+            
+            console.log('Reloading events list...');
+            await loadEvents();
+            
+            showToast('✓ Event deleted successfully!', 'success');
+            console.log('✓ Event deletion completed');
+        } catch (err) {
+            console.error('✗ Delete error:', err);
+            let errorMsg = 'Could not delete event';
+            if (err.message) {
+                if (err.message.includes('fetch') || err.message.includes('Failed to fetch')) {
+                    errorMsg = 'Network error: Server not responding. Make sure the server is running on http://localhost:3000';
+                } else if (err.message.includes('404')) {
+                    errorMsg = 'Event not found. It may have already been deleted.';
+                } else {
+                    errorMsg = err.message;
+                }
+            }
+            showToast('✗ ' + errorMsg, 'error');
+            btn.disabled = false;
+            btn.textContent = originalText;
+        }
+    }
+
+    async function loadEvents() {
+        try {
+            // Use window.api if available, otherwise use api from import
+            const apiClient = window.api || api;
+            const events = await apiClient.getAllEvents();
+            renderEvents(events);
+        } catch (err) {
+            listEl.innerHTML = '<p style="color:#ef4444">Could not load events. Check console for details.</p>';
+            console.error('Could not load events', err);
+        }
+    }
+
+        function renderEvents(events) {
+        if (!events || events.length === 0) {
+            listEl.innerHTML = '<p style="grid-column:1/-1;color:#6b7280">No events yet.</p>';
+            return;
+        }
+
+        listEl.innerHTML = '';
+        events.forEach(async (ev) => {
+            const card = document.createElement('div');
+            card.className = 'event-card';
+            
+            // Get RSVP counts for this event
+            let rsvpCounts = { yes: 0, no: 0, maybe: 0 };
+            try {
+                const apiClient = window.api || api;
+                const rsvps = await apiClient.getRsvps(ev._id || ev.id);
+                if (rsvps && Array.isArray(rsvps)) {
+                    rsvpCounts.yes = rsvps.filter(r => r.status === 'yes').length;
+                    rsvpCounts.no = rsvps.filter(r => r.status === 'no').length;
+                    rsvpCounts.maybe = rsvps.filter(r => r.status === 'maybe').length;
+                }
+            } catch (e) {
+                console.warn('Could not fetch RSVPs for event', ev.id || ev._id, e);
+            }
+            
+            // Determine event icon based on event type/name
+            let eventIcon = '📅';
+            const nameUpper = (ev.name || '').toUpperCase();
+            if (nameUpper.includes('WEDDING')) eventIcon = '💒';
+            else if (nameUpper.includes('BIRTHDAY')) eventIcon = '🎂';
+            else if (nameUpper.includes('CONFERENCE')) eventIcon = '🎤';
+            else if (nameUpper.includes('PARTY')) eventIcon = '🎉';
+            else if (nameUpper.includes('BABY')) eventIcon = '👶';
+            
+            card.innerHTML = `
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem">
+                    <div style="font-size:2rem">${eventIcon}</div>
+                    <div style="flex:1">
+                        <strong style="font-size:1rem;display:block;margin-bottom:.25rem">${escapeHtml(ev.name || '')}</strong>
+                        <div class="event-meta">${escapeHtml(ev.date || '')} — ${escapeHtml(ev.location || '')}</div>
+                        <div style="margin-top:.5rem;color:#374151;font-size:.9rem">${escapeHtml(ev.description || '')}</div>
+                    </div>
+                </div>
+                <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid #e5e7eb;display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;text-align:center;font-size:.85rem">
+                    <div><strong style="color:#10b981">${rsvpCounts.yes}</strong><br><span style="color:#6b7280">Yes</span></div>
+                    <div><strong style="color:#f59e0b">${rsvpCounts.maybe}</strong><br><span style="color:#6b7280">Maybe</span></div>
+                    <div><strong style="color:#ef4444">${rsvpCounts.no}</strong><br><span style="color:#6b7280">No</span></div>
+                </div>
+                <div class="event-actions" style="margin-top:.75rem;display:flex;gap:.5rem;justify-content:flex-end;position:relative;z-index:20">
+                    <button data-id="${ev._id || ev.id}" data-action="invite" class="btn-outline invite-btn" style="cursor:pointer;pointer-events:auto;background:#10b981;color:white;border-color:#10b981;min-width:90px;min-height:36px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;position:relative;z-index:30">📧 Invite</button>
+                    <button data-id="${ev._id || ev.id}" data-action="view-rsvps" class="btn-outline rsvps-btn" style="cursor:pointer;pointer-events:auto;background:#4f46e5;color:white;border-color:#4f46e5;min-width:90px;min-height:36px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;position:relative;z-index:30">👥 RSVPs</button>
+                    <button data-id="${ev._id || ev.id}" data-action="delete" class="btn-outline delete-event-btn" style="cursor:pointer;pointer-events:auto;background:#ef4444;color:white;border-color:#ef4444;border:none;padding:0.5rem 1rem;font-weight:600;min-width:90px;min-height:36px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;position:relative;z-index:30">🗑️ Delete</button>
+                </div>
+            `;
+                // store event data on the element for modal (make sure it's properly encoded)
+                try {
+                    card.setAttribute('data-ev', encodeURIComponent(JSON.stringify(ev)));
+                    card.setAttribute('data-event-id', ev._id || ev.id);
+                } catch (err) {
+                    console.error('Error storing event data:', err);
+                }
+            listEl.appendChild(card);
+            
+            // Attach event listeners IMMEDIATELY after card is appended
+            attachButtonListeners(card);
+            
+            // Load todos for this event when first event is displayed
+            if (listEl.children.length === 1) {
+                const eventId = ev._id || ev.id;
+                if (eventId) {
+                    loadTodosForEvent(eventId).catch(err => console.error('Error loading todos:', err));
+                }
+            }
+        });
+        
+        // Also use event delegation on the events list as backup
+        if (!listEl.hasAttribute('data-delegation-attached')) {
+            listEl.setAttribute('data-delegation-attached', 'true');
+            listEl.addEventListener('click', function(e) {
+                const btn = e.target.closest('.event-actions .btn-outline');
+                if (!btn) return;
+                
+                const action = btn.getAttribute('data-action');
+                const id = btn.getAttribute('data-id');
+                const card = btn.closest('.event-card');
+                
+                if (action === 'invite') {
+                    handleInviteClick(btn, card, id);
+                } else if (action === 'view-rsvps') {
+                    handleRSVPsClick(btn, card, id);
+                } else if (action === 'delete') {
+                    handleDeleteClick(btn, card, id);
+                }
+            });
+            console.log('✓ Event delegation attached to events list');
+        }
+    }
+    
+    // Function to attach button listeners to a single card
+    function attachButtonListeners(card) {
+        const buttons = card.querySelectorAll('.event-actions .btn-outline');
+        console.log('Attaching listeners to', buttons.length, 'buttons in card');
+        
+        buttons.forEach((btn) => {
+            const action = btn.getAttribute('data-action');
+            const id = btn.getAttribute('data-id');
+            
+            // Skip if already has listener
+            if (btn.hasAttribute('data-listener-attached')) {
+                return;
+            }
+            
+            // Mark as having listener attached
+            btn.setAttribute('data-listener-attached', 'true');
+                    
+                    if (action === 'invite') {
+                        btn.onclick = function(e) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            handleInviteClick(this, this.closest('.event-card'), id);
+                        };
+                    } else if (action === 'view-rsvps') {
+                        btn.onclick = function(e) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            handleRSVPsClick(this, this.closest('.event-card'), id);
+                        };
+                    } else if (action === 'delete') {
+                        btn.onclick = function(e) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            handleDeleteClick(this, this.closest('.event-card'), id);
+                        };
+                    } else {
+                        // Fallback for buttons without action
+                        console.warn('Button without action attribute:', btn, 'Action:', action);
+                    }
+                });
+    }
+
+    form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        
+        const fd = new FormData(form);
+        const user = api.getCurrentUser();
+        const payload = {
+            name: (fd.get('name') || '').trim(),
+            date: (fd.get('date') || '').trim(),
+            location: (fd.get('location') || '').trim(),
+            description: (fd.get('description') || '').trim(),
+            userId: user ? (user.userId || user._id || 'demo') : 'demo'
+        };
+
+        // simple validation
+        if (!payload.name || !payload.date) {
+            showToast('Please provide name and date', 'error');
+            return;
+        }
+        
+        // Disable form during submission
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Creating...';
+        
+        try {
+            const apiClient = window.api || api;
+            if (!apiClient) {
+                throw new Error('API client not available');
+            }
+            
+            console.log('Creating event with payload:', payload);
+            const result = await apiClient.createEvent(payload);
+            console.log('Event created:', result);
+            
+            form.reset();
+            await loadEvents();
+            showToast('Event created successfully!', 'success');
+        } catch (err) {
+            console.error('Create event error:', err);
+            const errorMsg = err.message || err.toString() || 'Unknown error';
+            showToast('Could not create event: ' + errorMsg, 'error');
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+        }
+    });
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    }
+
+    // initial load
+    loadEvents();
+});
+</script>
+    <!-- Event detail modal -->
+    <div id="event-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);align-items:center;justify-content:center;z-index:2000">
+        <div style="background:#fff;border-radius:12px;max-width:720px;width:94%;padding:1rem;box-shadow:0 20px 40px rgba(2,6,23,0.2);">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+                <h3 id="modal-title" style="margin:0">Event</h3>
+                <div>
+                    <button id="modal-close" class="btn-outline" style="margin-right:.5rem">Close</button>
+                    <button id="modal-delete" class="btn-primary">Delete</button>
+                </div>
+            </div>
+            <div id="modal-body" style="margin-top:.75rem;color:#374151"></div>
+        </div>
+    </div>
+    <script>
+    function openEventModal(ev) {
+        const modal = document.getElementById('event-modal');
+        const id = ev._id || ev.id;
+        document.getElementById('modal-title').textContent = ev.name || 'Event';
+        document.getElementById('modal-body').innerHTML = `
+            <div id="event-main">
+                <p><strong>Date:</strong> ${escapeHtml(ev.date || '')}</p>
+                <p><strong>Location:</strong> ${escapeHtml(ev.location || '')}</p>
+                <p><strong>Description:</strong><br/>${escapeHtml(ev.description || '')}</p>
+            </div>
+
+            <hr />
+
+            <div id="rsvp-section">
+                <h4>RSVP Tracking</h4>
+                <div id="rsvp-counts" style="display:flex;gap:1rem;margin-bottom:1rem;padding:.75rem;background:#f9fafb;border-radius:8px">
+                    <div><strong style="color:#10b981">Yes: <span id="count-yes">0</span></strong></div>
+                    <div><strong style="color:#f59e0b">Maybe: <span id="count-maybe">0</span></strong></div>
+                    <div><strong style="color:#ef4444">No: <span id="count-no">0</span></strong></div>
+                    <div style="margin-left:auto"><strong>Total: <span id="count-total">0</span></strong></div>
+                </div>
+                <ul id="rsvp-list" style="list-style:none;padding-left:0;margin-top:.5rem;max-height:200px;overflow-y:auto"></ul>
+
+                <form id="rsvp-form" style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:.5rem">
+                    <input type="text" id="rsvp-name" placeholder="Your name" required style="padding:.5rem;border:1px solid #e5e7eb;border-radius:6px;flex:1;min-width:150px" />
+                    <input type="email" id="rsvp-email" placeholder="Email (optional)" style="padding:.5rem;border:1px solid #e5e7eb;border-radius:6px;flex:1;min-width:150px" />
+                    <select id="rsvp-choice" style="padding:.5rem;border:1px solid #e5e7eb;border-radius:6px">
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                        <option value="maybe">Maybe</option>
+                    </select>
+                    <button class="btn btn-primary" type="submit">Submit RSVP</button>
+                </form>
+            </div>
+
+            <hr style="margin:1.5rem 0" />
+
+            <div id="booking-section">
+                <h4>Book & Pay</h4>
+                <p style="color:#6b7280;margin-bottom:1rem">Secure your spot with Google Pay</p>
+                <form id="booking-form" style="margin-top:1rem">
+                    <div style="display:flex;flex-direction:column;gap:.75rem">
+                        <input type="text" id="booking-name" placeholder="Full Name" required style="padding:.6rem;border:1px solid #e5e7eb;border-radius:6px" />
+                        <input type="tel" id="booking-phone" placeholder="Phone Number" required style="padding:.6rem;border:1px solid #e5e7eb;border-radius:6px" />
+                        <input type="number" id="booking-guests" placeholder="Number of Guests" min="1" required style="padding:.6rem;border:1px solid #e5e7eb;border-radius:6px" />
+                        <textarea id="booking-notes" placeholder="Special requests or notes (optional)" rows="3" style="padding:.6rem;border:1px solid #e5e7eb;border-radius:6px;resize:vertical"></textarea>
+                    </div>
+                    <div style="margin-top:1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+                        <button type="button" id="gpay-button" class="btn" style="background:#4285f4;color:white;display:flex;align-items:center;gap:.5rem;padding:.7rem 1.2rem;border:none;border-radius:8px;cursor:pointer;font-weight:600">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                            </svg>
+                            Pay with Google Pay
+                        </button>
+                        <span style="color:#6b7280;font-size:.9rem">or</span>
+                        <a id="gpay-link" href="#" target="_blank" style="color:#4285f4;text-decoration:none;font-weight:500">Open GPay Link</a>
+                    </div>
+                    <div id="booking-status" style="margin-top:1rem;padding:.75rem;border-radius:6px;display:none"></div>
+                </form>
+            </div>
+        `;
+
+        modal.style.display = 'flex';
+
+        const close = document.getElementById('modal-close');
+        close.onclick = () => modal.style.display = 'none';
+
+        const del = document.getElementById('modal-delete');
+        del.onclick = async () => {
+            if (!confirm('Delete this event?')) return;
+            try {
+                await window.api.deleteEvent(id);
+                modal.style.display = 'none';
+                // refresh list
+                await window.fetchEvents();
+                location.reload();
+            } catch (err) {
+                alert('Could not delete event');
+                console.error(err);
+            }
+        };
+
+        // Load RSVPs
+        async function loadRsvps() {
+            const listEl = document.getElementById('rsvp-list');
+            const countsEl = document.getElementById('rsvp-counts');
+            listEl.innerHTML = '';
+            try {
+                const rsvps = await window.api.getRsvps(id);
+                const counts = { yes:0, no:0, maybe:0 };
+                (rsvps || []).forEach(r => { counts[r.status] = (counts[r.status] || 0) + 1; });
+                
+                // Update count displays
+                document.getElementById('count-yes').textContent = counts.yes;
+                document.getElementById('count-maybe').textContent = counts.maybe;
+                document.getElementById('count-no').textContent = counts.no;
+                document.getElementById('count-total').textContent = (rsvps || []).length;
+                
+                if (!rsvps || rsvps.length === 0) {
+                    listEl.innerHTML = '<li style="color:var(--muted);padding:.5rem">No RSVPs yet. Be the first to RSVP!</li>';
+                    return;
+                }
+                
+                // Enhanced RSVP list with timestamps
+                listEl.innerHTML = rsvps.map(r => {
+                    const date = r.time ? new Date(r.time).toLocaleString() : 'Recently';
+                    const statusColor = r.status === 'yes' ? '#10b981' : r.status === 'no' ? '#ef4444' : '#f59e0b';
+                    return `
+                        <li style="padding:.6rem;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center">
+                            <div>
+                                <strong>${escapeHtml(r.name)}</strong>
+                                ${r.email ? `<span style="color:#6b7280;font-size:.9rem"> &lt;${escapeHtml(r.email)}&gt;</span>` : ''}
+                                <div style="color:#9ca3af;font-size:.8rem;margin-top:.2rem">${date}</div>
+                            </div>
+                            <span style="background:${statusColor};color:white;padding:.25rem .6rem;border-radius:12px;font-size:.85rem;font-weight:600;text-transform:uppercase">${escapeHtml(r.status)}</span>
+                        </li>
+                    `;
+                }).join('');
+            } catch (err) {
+                countsEl.innerHTML = '<div style="color:#ef4444">Could not load RSVPs</div>';
+                console.error(err);
+            }
+        }
+
+        loadRsvps();
+
+        const rsvpForm = document.getElementById('rsvp-form');
+        rsvpForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('rsvp-name').value.trim();
+            const email = document.getElementById('rsvp-email').value.trim();
+            const status = document.getElementById('rsvp-choice').value;
+            if (!name) {
+                window.showToast && window.showToast('Please enter your name', 'error');
+                return;
+            }
+            const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            try {
+                await window.api.rsvp(id, name, email, status);
+                await loadRsvps();
+                document.getElementById('rsvp-name').value = '';
+                document.getElementById('rsvp-email').value = '';
+                document.getElementById('rsvp-choice').value = 'yes';
+                window.showToast && window.showToast('RSVP submitted successfully!', 'success');
+            } catch (err) {
+                window.showToast && window.showToast('Could not submit RSVP: ' + (err.message || 'Unknown error'), 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit RSVP';
+            }
+        });
+
+        // Booking functionality
+        const bookingForm = document.getElementById('booking-form');
+        const gpayButton = document.getElementById('gpay-button');
+        const gpayLink = document.getElementById('gpay-link');
+        const bookingStatus = document.getElementById('booking-status');
+        
+        // Set GPay link (you can customize this URL)
+        // Replace with your actual GPay phone number or UPI ID
+        const gpayPhoneNumber = '919876543210'; // Example: Your GPay number or UPI ID
+        const gpayAmount = '500'; // Default amount, can be made dynamic
+        // GPay payment URL format
+        const gpayUrl = `https://pay.google.com/gp/v/save/${gpayPhoneNumber}`;
+        gpayLink.href = gpayUrl;
+        
+        // Alternative: Use UPI payment link format
+        // const upiId = 'yourname@paytm'; // or 'yourname@ybl' for PhonePe
+        // const gpayUrl = `upi://pay?pa=${upiId}&am=${gpayAmount}&cu=INR&tn=Event%20Booking`;
+        
+        gpayButton.addEventListener('click', async (e) => {
+            e.preventDefault();
+            const bookingName = document.getElementById('booking-name').value.trim();
+            const bookingPhone = document.getElementById('booking-phone').value.trim();
+            const bookingGuests = document.getElementById('booking-guests').value;
+            const bookingNotes = document.getElementById('booking-notes').value.trim();
+            
+            if (!bookingName || !bookingPhone || !bookingGuests) {
+                bookingStatus.style.display = 'block';
+                bookingStatus.style.background = '#fee2e2';
+                bookingStatus.style.color = '#dc2626';
+                bookingStatus.textContent = 'Please fill in all required fields';
+                return;
+            }
+            
+            gpayButton.disabled = true;
+            gpayButton.textContent = 'Processing...';
+            
+            try {
+                // Create booking record
+                const bookingData = {
+                    name: bookingName,
+                    phone: bookingPhone,
+                    guests: parseInt(bookingGuests),
+                    notes: bookingNotes,
+                    eventId: id,
+                    status: 'pending',
+                    createdAt: new Date().toISOString()
+                };
+                
+                // Save booking (you can add API endpoint for this)
+                await window.api.createBooking(id, bookingData);
+                
+                // Open GPay payment
+                // Format: https://pay.google.com/gp/v/save/{phoneNumber}?amount={amount}
+                const paymentUrl = `https://pay.google.com/gp/v/save/${gpayPhoneNumber}?amount=${gpayAmount}`;
+                
+                // Alternative UPI payment link (uncomment if preferred):
+                // const upiId = 'yourname@paytm'; // Replace with your UPI ID
+                // const paymentUrl = `upi://pay?pa=${upiId}&am=${gpayAmount}&cu=INR&tn=Event%20Booking%20${encodeURIComponent(ev.name)}`;
+                
+                window.open(paymentUrl, '_blank');
+                
+                bookingStatus.style.display = 'block';
+                bookingStatus.style.background = '#d1fae5';
+                bookingStatus.style.color = '#065f46';
+                bookingStatus.innerHTML = `✓ Booking confirmed! Payment link opened. <br><small>Booking ID: ${Date.now()}</small>`;
+                
+                // Reset form
+                bookingForm.reset();
+                
+                window.showToast && window.showToast('Booking created! Complete payment via GPay.', 'success');
+            } catch (err) {
+                bookingStatus.style.display = 'block';
+                bookingStatus.style.background = '#fee2e2';
+                bookingStatus.style.color = '#dc2626';
+                bookingStatus.textContent = 'Error creating booking: ' + (err.message || 'Unknown error');
+                console.error('Booking error:', err);
+            } finally {
+                gpayButton.disabled = false;
+                gpayButton.innerHTML = `
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                    </svg>
+                    Pay with Google Pay
+                `;
+            }
+        });
+    }
+
+    // Utility escapeHtml used earlier - re-declare for this scope
+    function escapeHtml(str) { if (!str) return ''; return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s])); }
+    
+    // Open Invitation Modal
+    function openInviteModal(ev) {
+        const modal = document.createElement('div');
+        modal.id = 'invite-modal';
+        modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:2001';
+        const eventId = ev._id || ev.id;
+        // Properly encode eventId to handle ObjectIds and special characters
+        const encodedEventId = encodeURIComponent(String(eventId));
+        const shareableLink = `${window.location.origin}/invite.html?eventId=${encodedEventId}`;
+        
+        modal.innerHTML = `
+            <div style="background:#fff;border-radius:12px;max-width:600px;width:90%;max-height:90vh;overflow-y:auto;padding:2rem">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+                    <h2 style="margin:0">📧 Send Invitation</h2>
+                    <button id="close-invite-modal" style="background:none;border:none;font-size:1.5rem;cursor:pointer">&times;</button>
+                </div>
+                <div style="margin-bottom:1.5rem">
+                    <h3 style="margin-bottom:.5rem">${escapeHtml(ev.name || 'Event')}</h3>
+                    <p style="color:#6b7280;margin-bottom:1rem">${escapeHtml(ev.date || '')} at ${escapeHtml(ev.location || '')}</p>
+                </div>
+                
+                <div style="margin-bottom:1.5rem">
+                    <label style="display:block;margin-bottom:.5rem;font-weight:600">Send to Email Addresses (comma-separated)</label>
+                    <textarea id="invite-emails" placeholder="email1@example.com, email2@example.com" rows="3" style="width:100%;padding:.75rem;border:1px solid #e5e7eb;border-radius:6px;resize:vertical"></textarea>
+                </div>
+                
+                <div style="margin-bottom:1.5rem">
+                    <label style="display:block;margin-bottom:.5rem;font-weight:600">Or Share This Link</label>
+                    <div style="display:flex;gap:.5rem">
+                        <input type="text" id="invite-link" value="${shareableLink}" readonly style="flex:1;padding:.75rem;border:1px solid #e5e7eb;border-radius:6px;background:#f9fafb">
+                        <button id="copy-link-btn" class="btn-primary" style="padding:.75rem 1rem;background:#4f46e5;color:white;border:none;border-radius:6px;cursor:pointer">Copy</button>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom:1.5rem;padding:1rem;background:#f0f9ff;border-radius:8px">
+                    <h4 style="margin:0 0 .5rem 0">📱 Quick Share Options</h4>
+                    <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+                        <button id="share-whatsapp" class="btn" style="background:#25D366;color:white;padding:.5rem 1rem;border:none;border-radius:6px;cursor:pointer">WhatsApp</button>
+                        <button id="share-email" class="btn" style="background:#4285f4;color:white;padding:.5rem 1rem;border:none;border-radius:6px;cursor:pointer">Gmail</button>
+                        <button id="share-sms" class="btn" style="background:#34B7F1;color:white;padding:.5rem 1rem;border:none;border-radius:6px;cursor:pointer">SMS</button>
+                    </div>
+                </div>
+                
+                <div style="display:flex;gap:1rem;justify-content:flex-end">
+                    <button id="send-invites-btn" class="btn-primary" style="padding:.75rem 1.5rem;background:#10b981;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:600">Send Invitations</button>
+                </div>
+                
+                <div id="invite-status" style="margin-top:1rem;padding:.75rem;border-radius:6px;display:none"></div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        
+        // Close modal
+        document.getElementById('close-invite-modal').addEventListener('click', () => modal.remove());
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.remove(); });
+        
+        // Copy link
+        document.getElementById('copy-link-btn').addEventListener('click', () => {
+            const linkInput = document.getElementById('invite-link');
+            linkInput.select();
+            document.execCommand('copy');
+            showToast('Link copied to clipboard!', 'success');
+        });
+        
+        // Share buttons
+        const eventText = `You're invited to ${ev.name} on ${ev.date} at ${ev.location}! RSVP here: ${shareableLink}`;
+        document.getElementById('share-whatsapp').addEventListener('click', () => {
+            window.open(`https://wa.me/?text=${encodeURIComponent(eventText)}`, '_blank');
+        });
+        document.getElementById('share-email').addEventListener('click', () => {
+            window.open(`mailto:?subject=Invitation to ${encodeURIComponent(ev.name)}&body=${encodeURIComponent(eventText)}`, '_blank');
+        });
+        document.getElementById('share-sms').addEventListener('click', () => {
+            window.open(`sms:?body=${encodeURIComponent(eventText)}`, '_blank');
+        });
+        
+        // Send invitations
+        const sendInvitesBtn = document.getElementById('send-invites-btn');
+        sendInvitesBtn.addEventListener('click', async () => {
+            const emailInput = document.getElementById('invite-emails');
+            const emailsText = emailInput.value.trim();
+            const statusEl = document.getElementById('invite-status');
+            
+            if (!emailsText) {
+                statusEl.style.display = 'block';
+                statusEl.style.background = '#fee2e2';
+                statusEl.style.color = '#dc2626';
+                statusEl.textContent = 'Please enter at least one email address';
+                return;
+            }
+            
+            // Parse comma-separated emails
+            const emailList = emailsText
+                .split(',')
+                .map(email => email.trim())
+                .filter(email => email && email.includes('@') && email.includes('.'));
+            
+            if (emailList.length === 0) {
+                statusEl.style.display = 'block';
+                statusEl.style.background = '#fee2e2';
+                statusEl.style.color = '#dc2626';
+                statusEl.textContent = 'Please enter valid email addresses';
+                return;
+            }
+            
+            sendInvitesBtn.disabled = true;
+            sendInvitesBtn.textContent = 'Sending...';
+            statusEl.style.display = 'none';
+            
+            try {
+                // Call API to send invitations
+                const apiClient = window.api || api;
+                console.log('Sending invitations for event:', eventId, 'to emails:', emailList);
+                const result = await apiClient.sendInvitations(
+                    eventId,
+                    emailList,
+                    `You're invited to ${ev.name}!`
+                );
+                
+                console.log('Invitations sent successfully:', result);
+                
+                // Update invitation link with proper format (ensure eventId is encoded)
+                const encodedEventId = encodeURIComponent(String(eventId));
+                const inviteLink = `${window.location.origin}/invite.html?eventId=${encodedEventId}`;
+                document.getElementById('invite-link').value = inviteLink;
+                
+                statusEl.style.display = 'block';
+                statusEl.style.background = '#d1fae5';
+                statusEl.style.color = '#065f46';
+                statusEl.innerHTML = `✓ Invitations sent to ${emailList.length} email(s)!<br><small>Share the invitation link below with your guests. They can RSVP with Yes/No/Maybe options.</small>`;
+                
+                showToast(`Invitations sent to ${emailList.length} recipient(s)!`, 'success');
+                
+                // Clear email field
+                emailInput.value = '';
+            } catch (error) {
+                console.error('Send invitation error:', error);
+                statusEl.style.display = 'block';
+                statusEl.style.background = '#fee2e2';
+                statusEl.style.color = '#dc2626';
+                statusEl.textContent = 'Error: ' + (error.message || 'Failed to send invitations');
+                showToast('Failed to send invitations: ' + error.message, 'error');
+            } finally {
+                sendInvitesBtn.disabled = false;
+                sendInvitesBtn.textContent = 'Send Invitations';
+            }
+        });
+    }
+    
+    // Open RSVP Tracking Modal (Dedicated View)
+    function openRSVPTrackingModal(ev) {
+        const modal = document.createElement('div');
+        modal.id = 'rsvp-tracking-modal';
+        modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:2001';
+        const eventId = ev._id || ev.id;
+        
+        modal.innerHTML = `
+            <div style="background:#fff;border-radius:12px;max-width:800px;width:90%;max-height:90vh;overflow-y:auto;padding:2rem">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+                    <div>
+                        <h2 style="margin:0">👥 RSVP Tracking</h2>
+                        <p style="color:#6b7280;margin:0">${escapeHtml(ev.name || 'Event')}</p>
+                    </div>
+                    <button id="close-rsvp-modal" style="background:none;border:none;font-size:1.5rem;cursor:pointer">&times;</button>
+                </div>
+                
+                <div id="rsvp-stats" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem">
+                    <div style="padding:1rem;background:#d1fae5;border-radius:8px;text-align:center">
+                        <div style="font-size:2rem;font-weight:bold;color:#065f46" id="stat-yes">0</div>
+                        <div style="color:#065f46;font-weight:600">Yes</div>
+                    </div>
+                    <div style="padding:1rem;background:#fef3c7;border-radius:8px;text-align:center">
+                        <div style="font-size:2rem;font-weight:bold;color:#92400e" id="stat-maybe">0</div>
+                        <div style="color:#92400e;font-weight:600">Maybe</div>
+                    </div>
+                    <div style="padding:1rem;background:#fee2e2;border-radius:8px;text-align:center">
+                        <div style="font-size:2rem;font-weight:bold;color:#991b1b" id="stat-no">0</div>
+                        <div style="color:#991b1b;font-weight:600">No</div>
+                    </div>
+                    <div style="padding:1rem;background:#e0e7ff;border-radius:8px;text-align:center">
+                        <div style="font-size:2rem;font-weight:bold;color:#3730a3" id="stat-total">0</div>
+                        <div style="color:#3730a3;font-weight:600">Total</div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom:1.5rem">
+                    <h3 style="margin-bottom:1rem">All RSVPs</h3>
+                    <div id="rsvp-tracking-list" style="max-height:400px;overflow-y:auto">
+                        <p style="text-align:center;color:#6b7280;padding:2rem">Loading RSVPs...</p>
+                    </div>
+                </div>
+                
+                <div style="border-top:1px solid #e5e7eb;padding-top:1.5rem">
+                    <button id="export-rsvps-btn" class="btn-primary" style="padding:.75rem 1.5rem;background:#4f46e5;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:600">📥 Export RSVPs</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        
+        // Close modal
+        document.getElementById('close-rsvp-modal').addEventListener('click', () => modal.remove());
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.remove(); });
+        
+        // Load RSVPs
+        async function loadRSVPTracking() {
+            try {
+                const apiClient = window.api || api;
+                const rsvps = await apiClient.getRsvps(eventId);
+                
+                const counts = { yes: 0, maybe: 0, no: 0 };
+                (rsvps || []).forEach(r => { counts[r.status] = (counts[r.status] || 0) + 1; });
+                
+                // Update stats
+                document.getElementById('stat-yes').textContent = counts.yes;
+                document.getElementById('stat-maybe').textContent = counts.maybe;
+                document.getElementById('stat-no').textContent = counts.no;
+                document.getElementById('stat-total').textContent = (rsvps || []).length;
+                
+                // Update list
+                const listEl = document.getElementById('rsvp-tracking-list');
+                if (!rsvps || rsvps.length === 0) {
+                    listEl.innerHTML = '<p style="text-align:center;color:#6b7280;padding:2rem">No RSVPs yet. Share the invitation link to get responses!</p>';
+                    return;
+                }
+                
+                listEl.innerHTML = rsvps.map(r => {
+                    const date = r.time ? new Date(r.time).toLocaleString() : 'Recently';
+                    const statusColor = r.status === 'yes' ? '#10b981' : r.status === 'no' ? '#ef4444' : '#f59e0b';
+                    return `
+                        <div style="padding:1rem;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center">
+                            <div style="flex:1">
+                                <div style="font-weight:600;margin-bottom:.25rem">${escapeHtml(r.name)}</div>
+                                ${r.email ? `<div style="color:#6b7280;font-size:.9rem;margin-bottom:.25rem">${escapeHtml(r.email)}</div>` : ''}
+                                <div style="color:#9ca3af;font-size:.8rem">${date}</div>
+                            </div>
+                            <span style="background:${statusColor};color:white;padding:.4rem .8rem;border-radius:20px;font-size:.85rem;font-weight:600;text-transform:uppercase">${escapeHtml(r.status)}</span>
+                        </div>
+                    `;
+                }).join('');
+            } catch (err) {
+                document.getElementById('rsvp-tracking-list').innerHTML = '<p style="color:#ef4444;text-align:center;padding:2rem">Error loading RSVPs</p>';
+                console.error(err);
+            }
+        }
+        
+        // Export RSVPs
+        document.getElementById('export-rsvps-btn').addEventListener('click', async () => {
+            try {
+                const apiClient = window.api || api;
+                const rsvps = await apiClient.getRsvps(eventId);
+                const csv = ['Name,Email,Status,Date'].concat(
+                    (rsvps || []).map(r => 
+                        `"${r.name}","${r.email || ''}","${r.status}","${r.time || ''}"`
+                    )
+                ).join('\n');
+                
+                const blob = new Blob([csv], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `rsvps-${ev.name}-${Date.now()}.csv`;
+                a.click();
+                window.URL.revokeObjectURL(url);
+                showToast('RSVPs exported successfully!', 'success');
+            } catch (err) {
+                showToast('Error exporting RSVPs', 'error');
+            }
+        });
+        
+        loadRSVPTracking();
+    }
+    
+    // Make functions globally accessible for button event listeners
+    window.openInviteModal = openInviteModal;
+    window.openRSVPTrackingModal = openRSVPTrackingModal;
+    
+    // Verify functions are available
+    console.log('✓✓✓ MODAL FUNCTIONS LOADED ✓✓✓');
+    console.log('  - openInviteModal:', typeof window.openInviteModal);
+    console.log('  - openRSVPTrackingModal:', typeof window.openRSVPTrackingModal);
+    
+    // Test function to verify buttons will work
+    window.testButtons = function() {
+        console.log('=== BUTTON TEST ===');
+        console.log('API available:', !!window.api);
+        console.log('Invite modal available:', typeof window.openInviteModal === 'function');
+        console.log('RSVP modal available:', typeof window.openRSVPTrackingModal === 'function');
+        console.log('All buttons should work!');
+    };
+    </script>
+<script>
+// Example API usage (for browser console):
+// These are examples - use .then() instead of await in console
+//
+// Register:
+// api.register('test@example.com', 'password123', 'Test User').then(console.log);
+//
+// Login:
+// api.login('test@example.com', 'password123').then(console.log);
+//
+// Create event:
+// api.createEvent({
+//     name: 'My Event',
+//     date: '2025-12-25',
+//     location: 'My Place',
+//     description: 'My Description'
+// }).then(console.log);
+</script>
+    <script src="/js/theme.js"></script>
+    </body>
+</html>

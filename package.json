@@ -1,0 +1,14 @@
+{
+  "name": "eventease-backend",
+  "version": "1.0.0",
+  "description": "Backend server for EventEase event planning application with MongoDB",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "mongodb": "^7.0.0"
+  }
+}
